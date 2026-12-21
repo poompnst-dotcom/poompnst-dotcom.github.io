@@ -164,7 +164,7 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 .ring.full .prog{animation:ringglow 2.4s ease-in-out infinite}
 @keyframes ringglow{50%{filter:drop-shadow(0 0 14px rgba(217,122,145,.8))}}
 .ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ring-in .yy{font-family:var(--num);font-weight:600;font-size:clamp(60px,17vw,80px);line-height:.9;color:var(--accent)}
+.ring-in .yy{font-family:var(--sans);font-weight:600;font-size:clamp(60px,17vw,80px);line-height:.9;color:var(--accent)}
 .ring-in .yl{font-size:16px;color:var(--muted);margin-top:2px}
 .ring-in .bt{width:22px;height:22px;margin-top:8px;color:var(--rose)}
 .ring-in .bt.go{animation:beat .9s var(--ease)}
@@ -172,7 +172,7 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 .ringcap{text-align:center;font-size:16px;color:var(--rose);font-weight:600;margin:8px 0 10px;font-variant-numeric:tabular-nums}
 .units{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .units div{background:var(--surface-soft);border:1px solid var(--line);border-radius:16px;padding:12px 2px 9px;text-align:center}
-.units b{display:flex;font-family:var(--num);font-weight:600;font-size:clamp(28px,8vw,36px);line-height:1;color:var(--accent)}
+.units b{display:flex;font-family:var(--sans);font-weight:600;font-size:clamp(28px,8vw,36px);line-height:1;color:var(--accent)}
 .units>div>span{display:block;margin-top:5px;font-size:13px;color:var(--muted)}
 .odo{display:inline-flex;justify-content:center;font-variant-numeric:lining-nums tabular-nums}
 .odo .dg{display:inline-block;height:1em;overflow:hidden;line-height:1}
@@ -181,11 +181,11 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 .odo .sp{display:inline-block;line-height:1}
 .odo.still .st{transition:none}
 .beats{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;text-align:center;font-size:15px;color:var(--muted)}
-.beats b{font-family:var(--num);font-weight:600;font-size:24px;color:var(--rose)}
+.beats b{font-family:var(--sans);font-weight:600;font-size:24px;color:var(--rose)}
 
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px 14px 12px;box-shadow:0 18px 40px -34px var(--shadow);transition:transform .35s var(--spring);will-change:transform}
-.stat .n{padding-right:22px;font-family:var(--num);font-weight:600;font-size:clamp(30px,8.6vw,40px);line-height:1.05;color:var(--accent);font-variant-numeric:lining-nums tabular-nums}
+.stat .n{padding-right:22px;font-family:var(--sans);font-weight:600;font-size:clamp(30px,8.6vw,40px);line-height:1.05;color:var(--accent);font-variant-numeric:lining-nums tabular-nums}
 .stat .n.word{font-family:var(--serif);font-weight:700;font-size:clamp(24px,7vw,30px);line-height:1.35}
 .stat .l{font-size:15px;color:var(--muted);margin-top:4px;line-height:1.45}
 .stat .e{position:absolute;right:12px;top:12px;font-size:20px;line-height:1;opacity:.95}
@@ -326,9 +326,8 @@ footer button{font-size:14px;color:var(--rose);text-decoration:underline;text-un
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .themebtn .sun{opacity:0;transform:rotate(90deg) scale(.5)}:root:not([data-theme=light]) .themebtn .moon{opacity:1;transform:none}}
 :root[data-theme=dark] .themebtn .sun{opacity:0;transform:rotate(90deg) scale(.5)}
 :root[data-theme=dark] .themebtn .moon{opacity:1;transform:none}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){z-index:2}
-.themefade{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:1;transition:opacity .5s ease}
+.themeveil{position:fixed;inset:0;z-index:200;opacity:0;will-change:opacity}
+html.recolor *,html.recolor *::before,html.recolor *::after{transition:none!important}
 .coach{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--dock-gap) + var(--dock-h) + 16px);z-index:41;max-width:250px;padding:10px 14px;border-radius:16px 16px 16px 6px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;line-height:1.5;box-shadow:0 14px 30px -14px var(--shadow);opacity:0;transform:translateY(10px) scale(.9);transform-origin:left bottom;transition:opacity .4s,transform .45s var(--spring);pointer-events:none}
 .coach.on{opacity:1;transform:none}
 
@@ -370,17 +369,20 @@ footer button{font-size:14px;color:var(--rose);text-decoration:underline;text-un
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 body.music .eq i{animation-play-state:running}
 .player{background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -36px var(--shadow)}
-.screen{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--brand-1),var(--brand-2))}
-.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cover{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;z-index:2;transition:opacity .6s var(--ease),visibility .6s}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,20,0),rgba(40,8,20,.5))}
-.bigplay{position:relative;z-index:1;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#f39ab0,#c23d62 52%,#6e1a33);box-shadow:0 18px 36px -12px rgba(0,0,0,.6),inset 0 2px 5px rgba(255,255,255,.4);animation:breathe 2.4s ease-in-out infinite}
-.bigplay svg{width:28px;height:28px;margin-left:4px;fill:#fff}
+.screen{position:relative;height:min(214px,30svh);overflow:hidden;display:grid;place-items:center;cursor:pointer;background:linear-gradient(135deg,var(--brand-1),var(--brand-2));-webkit-tap-highlight-color:transparent}
+.artbg{position:absolute;inset:-34px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.15);opacity:0;transition:opacity 1.6s var(--ease)}
+.artbg.on{opacity:.75}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,20,.08),rgba(40,8,20,.42))}
+.art{position:relative;z-index:1;height:72%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.14);box-shadow:0 22px 40px -16px rgba(20,0,8,.7);transition:transform .9s var(--ease)}
+.art img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.art img.on{opacity:1}
+.music .art{transform:scale(1.07)}
+.bigplay{position:absolute;z-index:2;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#f39ab0,#c23d62 52%,#6e1a33);box-shadow:0 18px 36px -12px rgba(0,0,0,.6),inset 0 2px 5px rgba(255,255,255,.4);animation:breathe 2.4s ease-in-out infinite;transition:opacity .5s var(--ease)}
+.bigplay svg{width:26px;height:26px;margin-left:4px;fill:#fff}
 @keyframes breathe{50%{transform:scale(1.07)}}
 .player.loading .bigplay::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.player.playing .cover{opacity:0;visibility:hidden}
+.music .bigplay{opacity:0;pointer-events:none}
 .meta{display:flex;align-items:center;gap:14px;padding:16px 16px 14px 18px}
 .meta .txt{flex:1;min-width:0}
 .meta b{display:block;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.35;color:var(--accent)}
@@ -405,9 +407,8 @@ body.music .eq i{animation-play-state:running}
 .np .t.swap{animation:npswap .6s var(--ease)}
 @keyframes npswap{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 .progress{height:4px;background:var(--line)}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--rose-soft));transition:width .5s linear}
-.ythint{font-size:15px;color:var(--muted);text-align:center;padding:12px 18px 0}
-.ytlink{display:flex;justify-content:center;margin-top:12px;font-size:15px;font-weight:600;color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--rose-soft));transition:width .25s linear}
+.songhint{font-size:15px;color:var(--muted);text-align:center;padding:12px 18px 0}
 .np{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;z-index:45;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:var(--surface-soft);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 28px -16px var(--shadow);font-size:15px;font-weight:600;color:var(--accent);max-width:calc(100% - 132px);transform:translate(-50%,-160%);transition:transform .5s var(--spring)}
 .np.on{transform:translate(-50%,0)}
 .np.on.away{transform:translate(-50%,-160%)}
@@ -461,8 +462,9 @@ body.music .eq i{animation-play-state:running}
 .sheet h3{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.4;color:var(--accent);margin-top:6px}
 .sheet p{color:var(--muted);font-size:16px;margin:4px 0 18px}
 .ghost{display:block;width:100%;margin-top:6px;padding:13px;border-radius:999px;color:var(--muted);font-size:16px;font-weight:600}
-.toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:70;transform:translate(-50%,-180%);padding:11px 20px;border-radius:999px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 14px 30px -14px var(--shadow);max-width:calc(100% - 32px);transition:transform .5s var(--spring);pointer-events:none}
+.toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:70;transform:translate(-50%,-180%);padding:11px 20px;border-radius:999px;background:var(--btn);color:#fff;font-size:15px;font-weight:600;line-height:1.5;text-align:center;box-shadow:0 14px 30px -14px var(--shadow);max-width:calc(100% - 128px);transition:transform .5s var(--spring);pointer-events:none}
 .toast.on{transform:translate(-50%,0)}
+.np-on .toast.on{transform:translate(-50%,54px)}
 
 /* reveal while scrolling */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
@@ -514,9 +516,10 @@ body.music .eq i{animation-play-state:running}
         <h2 class="rise" style="--i:1" id="songHead">เพลงจากพี่</h2>
         <p class="sub rise" style="--i:2" id="songNote"></p>
         <div class="player rise" style="--i:3" id="player">
-          <div class="screen">
-            <div id="yt"></div>
-            <div class="cover" id="cover" role="button" aria-label="เล่นเพลง"><img id="songArt" alt=""><div class="bigplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></div></div>
+          <div class="screen" id="cover" role="button" tabindex="0" aria-label="เล่นหรือหยุดเพลง">
+            <div class="artbg" id="artBg"></div>
+            <div class="art"><img id="songArt" alt=""></div>
+            <div class="bigplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></div>
           </div>
           <div class="progress"><i id="prog"></i></div>
           <div class="meta">
@@ -525,8 +528,7 @@ body.music .eq i{animation-play-state:running}
           </div>
         </div>
         <ol class="plist rise" style="--i:4" id="plist" hidden></ol>
-        <p class="ythint" id="ythint" hidden>แตะปุ่มเล่นในกรอบเพลงอีกทีนะ</p>
-        <a class="ytlink" id="ytLink" target="_blank" rel="noopener" hidden>ฟังใน YouTube</a>
+        <p class="songhint" id="songHint" hidden>เพลงยังโหลดไม่ได้ แตะปุ่มเล่นเพื่อลองอีกทีนะ</p>
         <button class="next rise" style="--i:5" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i></button>
       </div></div>
     </section>
@@ -679,8 +681,8 @@ body.music .eq i{animation-play-state:running}
 <script>
 if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https:' + location.href.slice(5));
 
-const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"ids":["TPfaQ2-MgO0","1OMZrYHIim8"],"title":"รักให้เธอได้รู้","artist":"PUN","clip":{"id":"TPfaQ2-MgO0","start":69.5,"end":105.5}},{"ids":["rGbCwDnYS6c","CViaEbGKVqw","yoRiZXiQbdk"],"title":"ชีวิตคืออะไร?","artist":"THE TOYS"}]}};
-const SEALED = {"salt":"T/rn9/bZKyKSMgmvhcabbA==","iter":310000,"iv":"FxsOSzdULbwLAzMN","data":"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","wraps":[{"iv":"NFTd9v+6jErn0pcY","data":"QsEeWiunsH2iaSBrt5OMI76MqtOGQJf6Xn57rK0Df8uYLgBnJysMenPaOnl8Cmrh"},{"iv":"GCTV3snLeSI+ZdtQ","data":"pYl7hF/VzNj+73lx6psEI5HRjVCrSEpLf26klrc/Lr1qWI7Xbqjfz6gGf4IZwKqH"},{"iv":"ZkUv901dFVn3BQEG","data":"bfz+vFXaJASXhcw/xgXi32d8Ov+8gafUeDT8j9Q5uyaxcEwQClhrlwaMxY9NPYag"}]};
+const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/70/4a/a2704a1d-b9cf-bba5-bec3-80fbb5f75a99/26UMGIM34735.rgb.jpg/600x600bb.jpg"},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":1,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/40/fd/e440fd70-5716-8365-7b00-2b720b159b48/26UM1IM44410.rgb.jpg/600x600bb.jpg"}]}};
+const SEALED = {"salt":"IS6uRbRScVPIeZBi1kFNDw==","iter":310000,"iv":"P2xdHJrn4Mr4J8tE","data":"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","wraps":[{"iv":"jjHp8AGfcydbBpQa","data":"4cCRHYpvXT2umkvO2s3pSDzpUib29t6Q6ZSePw+/AY/XVt3DpZg5x/uNYzWeL6pp"},{"iv":"iFStdltgjWMam73s","data":"1BZW+fFYWx7msm0uCwwnNq375m5MRMnJIdrqSfquGPK7sBQj2XwRMyLpxF0A/9bD"},{"iv":"7kfLKbyyKQ94iFfP","data":"6BE51c06wzZykHgQo9r1o4llwwI8fw75a9KXJ1h5m/crbRIW0xtMZSNBMym+Dsf1"}]};
 
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -922,7 +924,7 @@ $('#lockform').addEventListener('submit', async e => {
   if (go.disabled) return;
   go.disabled = true; go.textContent = 'กำลังเปิด...'; $('#err').textContent = '';
   if (document.activeElement) document.activeElement.blur();
-  primeMusic(); // still inside her tap: phones only let sound start here
+  unlockAudio(); // still inside her tap: phones only let sound start here
   let res = null;
   try { res = await unlock($('#a1').value, $('#a2').value); } catch (err) { res = null; }
   if (!res){
@@ -932,7 +934,6 @@ $('#lockform').addEventListener('submit', async e => {
     $('#err').textContent = wrongTries >= 2 && hintsLeft.length ? 'ยังไม่ถูกน้า ลองกด 💡 ขอคำใบ้ดูนะ' : 'ยังไม่ถูกน้า ลองใหม่อีกที';
     if (wrongTries >= 2) hintsLeft.forEach(b => { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
     const card = $('.lockcard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
-    unprimeMusic();
     return;
   }
   remember(res.raw);
@@ -950,7 +951,6 @@ function showCard(D, returning){
   start(D, returning);
   document.body.classList.add('opened');
   document.documentElement.classList.remove('locked');
-  setTimeout(announceMusic, 900); // the song she started with her tap is already playing
   if (lock.classList.contains('on')){
     lock.classList.add('leaving');
     setTimeout(() => { lock.classList.remove('on', 'leaving'); }, 820);
@@ -967,30 +967,42 @@ function setupTheme(){
   const btn = document.getElementById('themeBtn'), root = document.documentElement;
   if (root.dataset.theme) syncThemeColor();
   let busy = false;
+  // a soft veil in the new colour covers the page, everything changes behind it, then it lifts:
+  // no half-changed colours on any phone
+  const change = next => {
+    const apply = () => { root.classList.add('recolor'); root.dataset.theme = next; syncThemeColor(); void document.body.offsetWidth; };
+    if (reduce){ apply(); requestAnimationFrame(() => root.classList.remove('recolor')); return; }
+    busy = true;
+    const veil = document.createElement('div'); veil.className = 'themeveil';
+    veil.style.background = next === 'dark' ? '#160f12' : '#fdf8f6';
+    document.body.append(veil);
+    let over = false;
+    const done = () => { if (over) return; over = true; veil.remove(); root.classList.remove('recolor'); busy = false; checkForced(); };
+    const fade = (from, to, ms) => new Promise(ok => {
+      if (!veil.animate){ veil.style.opacity = to; return ok(); }
+      const an = veil.animate([{ opacity: from }, { opacity: to }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
+      an.onfinish = ok; setTimeout(ok, ms + 120);
+    });
+    const painted = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+    fade(0, 1, 200).then(() => { apply(); return painted(); })
+      .then(() => { root.classList.remove('recolor'); return fade(1, 0, 460); }).then(done);
+    setTimeout(done, 2500); // never leave the veil up
+  };
+  // some dark-mode add-ons repaint a light page in muddy greys: notice it, and use the card's own dark look instead
+  let forced = false;
+  function checkForced(){
+    if (forced || isDark()) return;
+    const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+    if (!c || (+c[0] > 235 && +c[1] > 230 && +c[2] > 225)) return;
+    forced = true; change('dark');
+    setTimeout(() => toast('เครื่องนี้เปิดตัวบังคับโหมดมืดอยู่ เลยใช้สีมืดให้นะ'), 700);
+  }
+  setTimeout(checkForced, 1500);
   btn.addEventListener('click', () => {
     if (busy) return;
-    const next = isDark() ? 'light' : 'dark';
-    const apply = () => { root.dataset.theme = next; syncThemeColor(); };
+    const next = isDark() ? 'light' : 'dark'; forced = false;
     try { localStorage.setItem('anniv-theme', next); } catch (e) {}
-    buzz(8);
-    if (reduce){ apply(); return; }
-    busy = true;
-    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    if (document.startViewTransition){
-      // the whole page changes at once, the new colours spread out in a circle from the button
-      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      const vt = document.startViewTransition(apply);
-      vt.ready.then(() => root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
-      vt.finished.finally(() => { busy = false; });
-    } else {
-      // older phones: lay the old background over the page and fade it away
-      const veil = document.createElement('div'); veil.className = 'themefade';
-      veil.style.background = getComputedStyle(document.body).backgroundColor;
-      document.body.append(veil); apply();
-      requestAnimationFrame(() => requestAnimationFrame(() => { veil.style.opacity = 0; }));
-      setTimeout(() => { veil.remove(); busy = false; }, 560);
-    }
+    buzz(8); change(next);
   });
   // when she has not picked one, follow the phone live
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!root.dataset.theme) syncThemeColor(); }); } catch (e) {}
@@ -999,7 +1011,7 @@ async function boot(){
   setupTheme();
   // ?reset in the address starts this phone fresh: hearts, coupons, saved unlock
   if (/[?&]reset\b/.test(location.search)){
-    try { ['anniv-card-key', 'anniv-hearts-total', 'anniv-hearts-pending', 'anniv-coupons', 'anniv-coach-seen', 'anniv-outbox'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    try { ['anniv-card-key', 'anniv-hearts-total', 'anniv-hearts-pending', 'anniv-coupons', 'anniv-coach-seen', 'anniv-outbox', 'anniv-heard'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
     history.replaceState(null, '', location.pathname);
   }
   setupMusic(LOCK.music);
@@ -1428,11 +1440,19 @@ async function post(it){
   if (!r.ok) throw new Error('HTTP ' + r.status);
 }
 // anything that could not go out waits on the phone and goes when the network is back
+const canSend = () => cardOpen && (!DIRECT || !!TOPIC); // the channel is known only after the right answers
+let flushing = false;
 async function flush(){
-  const box = readBox(); if (!box.length) return;
-  const left = [];
-  for (const it of box){ try { await post(it); } catch (e) { left.push(it); } }
-  writeBox(left);
+  if (flushing || !canSend()) return;
+  flushing = true;
+  try {
+    // one at a time, taken off the list only once it has arrived; new ones may join meanwhile
+    for (let n = readBox().length; n > 0; n--){
+      const it = readBox()[0]; if (!it) break;
+      await post(it); writeBox(readBox().slice(1));
+    }
+  } catch (e) {}
+  flushing = false;
 }
 addEventListener('online', () => { flush(); sendHearts(false); });
 function sendToPoom(type, message){
@@ -1468,7 +1488,7 @@ function addHearts(n, kind){
 }
 async function sendHearts(leaving){
   clearTimeout(heartsTimer); heartsTimer = null;
-  if (!pendingCount()) return;
+  if (!pendingCount() || !canSend()) return;
   if (sending && !leaving) return; // the request in flight reschedules when it ends
   const counts = pending, url = DIRECT ? NTFY : NOTIFY, type = DIRECT ? 'text/plain' : 'application/json';
   const body = DIRECT ? heartsPush(counts, totalHearts()) : JSON.stringify({ kind: 'hearts', counts, total: totalHearts() });
@@ -1576,103 +1596,135 @@ function ask(c, ok){
 /* ----- the song ----- */
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
-let yt = null, ytReady = false, wantPlay = false, songOk = true, started = false, playerSeen = false, heroSeen = true, progTimer = null, playWatch = null;
-let ytIds = [], ytIdx = 0, primed = false, userPaused = false, announced = false;
-let TRACKS = [], trackIdx = 0, songNotes = [], heardSent = {};
+// The songs are Apple's own 30 second previews: no ads, and the card plays them itself,
+// so it can really raise and lower the volume (an iPhone ignores that for YouTube).
+let TRACKS = [], trackIdx = 0, songNotes = [], wantPlay = false, userPaused = false, songOk = true, started = false, announced = false;
+let now = null;            // the song sounding now: { k, src, gain, t0, off, dur }
+let BUS = null, musicTimer = null, heldAt = 0;
+const BUFS = {}, LOADING = {}, TRIED = {};
+const INTRO = 6, CROSS = 4;  // seconds: the first song swells in, then the songs melt into each other
+
 function setupSong(D){
-  if (!ytIds.length) return;
+  if (!TRACKS.length) return;
   $('#songHead').textContent = 'เพลงจาก' + SELF;
   songNotes = (D.song && D.song.notes) || [(D.song && D.song.note) || ''];
   $('#songNote').textContent = songNotes[trackIdx] || songNotes[0] || '';
-  // if the song did not start with her tap, the first touch anywhere starts it
-  const first = e => {
-    if (isPlaying() || userPaused || !songOk || !ytReady) return;
-    if (e.target.closest('#playHero,#cover,#toggle,#np')) return;
-    wantPlay = true; started = true; startPlay();
-  };
-  // every tap wakes the card's own sounds again (the song can put them to sleep on iPhone)
-  ['touchend', 'click'].forEach(ev => document.addEventListener(ev, () => unlockAudio(), { capture: true, passive: true }));
-  document.addEventListener('touchend', first, { capture: true, passive: true });
-  document.addEventListener('click', first, { capture: true });
-  setTimeout(() => { document.removeEventListener('touchend', first, true); document.removeEventListener('click', first, true); }, 120000);
+  wantPlay = true; maybeStart();
   setTimeout(() => {
-    if (isPlaying() || !songOk) return;
+    if (isPlaying() || !songOk || userPaused) return;
     $('#playHero').classList.add('nudge');
-    toast('แตะปุ่ม เปิดเพลงของเรา ได้เลยนะ 🎵');
+    toast('แตะตรงไหนก็ได้ เพื่อเปิดเพลงของเรานะ 🎵');
   }, 3200);
 }
 function setupMusic(M){
-  if (!M) return;
-  TRACKS = (M.tracks || (M.ids ? [M] : [])).filter(t => t.ids && t.ids.length);
+  TRACKS = ((M && M.tracks) || []).filter(t => t.src && t.src.length);
   if (!TRACKS.length) return;
-  ytIds = TRACKS[0].ids;
   $('#songSec').hidden = false; $('#playHero').hidden = false;
-  showTrack(0, false);
-  // the playlist: both songs, one after the other; tap one to hear it now
   if (TRACKS.length > 1){
     const ol = $('#plist'); ol.hidden = false;
     TRACKS.forEach((t, k) => {
       const li = el('li');
-      li.innerHTML = '<span class="no"><i class="n">' + (k + 1) + '</i><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="tt"><b></b><span></span></span><span class="tag">' + (k === 0 ? 'เพลงแรก' : 'ต่อกันเลย') + '</span>';
+      li.innerHTML = '<span class="no"><i class="n">' + (k + 1) + '</i><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><span class="tt"><b></b><span></span></span>';
       li.querySelector('b').textContent = t.title; li.querySelector('.tt span').textContent = t.artist;
-      li.addEventListener('click', () => { if (k === trackIdx && songOk){ if (!isPlaying()) playSong(false); return; } goTrack(k, true); });
+      li.addEventListener('click', () => { if (k === trackIdx){ if (!isPlaying()) playSong(); return; } goTrack(k, true); });
       ol.append(li);
     });
-    markTrack();
   }
-  setIcons(false);
-  // our own iframe, so it always tells YouTube which site it is on (YouTube will not play without that)
-  const frame = document.createElement('iframe');
-  frame.id = 'yt'; frame.title = TRACKS[0].title;
-  frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  const c0 = clipFor(0, ytIds[0]);
-  frame.src = 'https://www.youtube.com/embed/' + ytIds[0] + '?enablejsapi=1&playsinline=1&rel=0&modestbranding=1' + (c0 ? '&start=' + Math.floor(c0.start) : '') + '&origin=' + encodeURIComponent(location.origin);
-  $('#yt').replaceWith(frame);
-  window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player('yt', {
-      events: { onReady: () => { ytReady = true; if (wantPlay) startPlay(); }, onStateChange: onYt, onError: onYtError },
-    });
-  };
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api'; tag.onerror = songFail;
-  document.head.append(tag);
-  $('#playHero').addEventListener('click', () => (isPlaying() ? togglePlay() : playSong(true)));
-  $('#cover').addEventListener('click', () => playSong(false));
+  showTrack(0, false); syncMusic();
+  // both songs are fetched before the card opens, so they start and change without a gap
+  TRACKS.reduce((p, t, k) => p.then(() => loadSong(k)), Promise.resolve());
+  $('#playHero').addEventListener('click', togglePlay);
   $('#toggle').addEventListener('click', togglePlay);
   $('#np').addEventListener('click', togglePlay);
+  $('#cover').addEventListener('click', togglePlay);
+  $('#cover').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); togglePlay(); } });
+  // sound may only wake up inside a touch: every touch wakes it, and starts the song if it is still waiting
+  ['touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { unlockAudio(); maybeStart(); }, { capture: true, passive: true }));
+  // when she leaves the card the music rests, and picks up where it was when she comes back
+  document.addEventListener('visibilitychange', () => {
+    if (!AC) return;
+    if (document.visibilityState === 'hidden') AC.suspend().catch(() => {}); else AC.resume().catch(() => {});
+  });
 }
-// a song can play just its chorus: only for the copy the times were measured on
-function clipFor(k, id){ const c = TRACKS[k] && TRACKS[k].clip; return c && c.id === id ? c : null; }
-function loadTrackVideo(id){
-  const c = clipFor(trackIdx, id);
-  try { if (c) yt.loadVideoById({ videoId: id, startSeconds: c.start, endSeconds: c.end + 1 }); else yt.loadVideoById(id); } catch (e) {}
+// fetch one song and keep it ready; tries each address twice before giving up
+function loadSong(k){
+  if (BUFS[k]) return Promise.resolve(true);
+  if (LOADING[k]) return LOADING[k];
+  const a = audio(); if (!a) return Promise.resolve(false);
+  const urls = TRACKS[k].src.concat(TRACKS[k].src);
+  const attempt = i => i >= urls.length ? Promise.resolve(false) :
+    fetch(urls[i]).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(b => new Promise((ok, no) => a.decodeAudioData(b, ok, no)))
+      .then(buf => { if (buf.duration < 8) throw new Error('short'); BUFS[k] = buf; return true; })
+      .catch(() => new Promise(r => setTimeout(r, 500)).then(() => attempt(i + 1)));
+  LOADING[k] = attempt(0).then(ok => {
+    delete LOADING[k]; TRIED[k] = true;
+    if (ok){ songOk = true; $('#songHint').hidden = true; }
+    const here = TRACKS.findIndex((t, i) => BUFS[i]);
+    if (!BUFS[trackIdx] && TRIED[trackIdx] && !LOADING[trackIdx] && here >= 0) goTrack(here, true); // that song will not come: use one that did
+    else if (here < 0 && TRACKS.every((t, i) => TRIED[i])) songFail();
+    else maybeStart();
+    syncMusic();
+    return ok;
+  });
+  return LOADING[k];
 }
-// volume fades so a cut never sounds like a cut
-let fadeTimer = null, vol = 100;
-function fadeTo(target, ms){
-  clearInterval(fadeTimer);
-  const from = vol, t0 = performance.now();
-  fadeTimer = setInterval(() => {
-    const k = Math.min(1, (performance.now() - t0) / ms); vol = Math.round(from + (target - from) * k);
-    try { yt.setVolume(vol); } catch (e) {}
-    if (k >= 1) clearInterval(fadeTimer);
-  }, 50);
+const isPlaying = () => !!(now && AC && AC.state === 'running');
+const songPos = () => now ? Math.min(now.dur, now.off + Math.max(0, AC.currentTime - now.t0)) : heldAt;
+function musicBus(a){
+  if (!BUS){ BUS = a.createGain(); BUS.gain.value = .85; BUS.connect(a.destination); }
+  return BUS;
 }
-// watch the time: change song a moment before the end, while the sound is still going (iPhone may not start a song after one has stopped)
-let advancing = false, fadingOut = false, advanceWatch = null;
-function watchEnd(){
-  if (!yt || !yt.getCurrentTime || advancing) return;
-  let t, d; try { t = yt.getCurrentTime(); d = yt.getDuration(); } catch (e) { return; }
-  const c = clipFor(trackIdx, ytIds[ytIdx]);
-  const end = c ? c.end : (d ? d - .6 : 0);
-  if (!end || t < 1) return;
-  if (!fadingOut && end - t <= 2.2){ fadingOut = true; fadeTo(0, Math.max(300, (end - t) * 1000)); }
-  if (t >= end){
-    heardIt(TRACKS[trackIdx]);
-    if (TRACKS.length > 1) goTrack(trackIdx + 1, false);
-    else { try { yt.seekTo(c ? c.start : 0, true); } catch (e) {} fadingOut = false; fadeTo(100, 900); }
-  }
+// a curve the ear hears as one steady rise (or fall), never a jump
+function curve(from, to, shape){
+  const n = 64, c = new Float32Array(n);
+  for (let i = 0; i < n; i++) c[i] = from + (to - from) * shape(i / (n - 1));
+  return c;
+}
+const SWELL = x => x * x * (3 - 2 * x) * (.35 + .65 * x);   // very soft at first, then opens up
+const EASE_IN = x => Math.sin(x * Math.PI / 2), EASE_OUT = x => 1 - Math.cos(x * Math.PI / 2);
+function startSong(k, off, fade, intro){
+  const a = audio(), buf = BUFS[k]; if (!a || !buf) return false;
+  const src = a.createBufferSource(), gain = a.createGain(), lp = a.createBiquadFilter();
+  const t = a.currentTime + .04, lvl = TRACKS[k].gain || 1;
+  src.buffer = buf; lp.type = 'lowpass'; lp.Q.value = .2;
+  gain.gain.setValueAtTime(0, a.currentTime);
+  gain.gain.setValueCurveAtTime(curve(0, lvl, intro ? SWELL : EASE_IN), t, fade);
+  // the very first time it also opens from warm and far away to clear and close
+  lp.frequency.setValueAtTime(intro ? 420 : 20000, t);
+  if (intro) lp.frequency.exponentialRampToValueAtTime(20000, t + fade * .92);
+  src.connect(lp).connect(gain).connect(musicBus(a));
+  src.start(t, off || 0);
+  const me = now = { k, src, gain, t0: t, off: off || 0, dur: buf.duration, lvl };
+  src.onended = () => { if (now === me){ heardIt(k); goTrack(k + 1, false); } }; // only if the change below was missed
+  heldAt = 0; started = true;
+  clearInterval(musicTimer); musicTimer = setInterval(watchSong, 200);
+  return true;
+}
+function stopSong(fade){
+  if (!now) return;
+  const s = now, a = AC, t = a.currentTime; now = null;
+  s.src.onended = null;
+  const at = Math.max(t, s.t0);
+  let level = s.gain.gain.value;
+  try {
+    s.gain.gain.cancelScheduledValues(0);
+    s.gain.gain.setValueAtTime(level, t);
+    s.gain.gain.setValueCurveAtTime(curve(level, 0, EASE_OUT), t + .005, fade);
+    s.src.stop(at + fade + .1);
+  } catch (e) { try { s.src.stop(); } catch (err) {} }
+}
+// starts the song as soon as everything is there: card open, song loaded, sound allowed
+function maybeStart(){
+  if (!wantPlay || userPaused || now || !cardOpen || !AC || AC.state !== 'running' || !BUFS[trackIdx]) return;
+  const first = !started;
+  if (startSong(trackIdx, heldAt, first ? INTRO : 1.2, first)){ wantPlay = false; syncMusic(); announceMusic(); }
+}
+function watchSong(){
+  if (!now) return;
+  const p = songPos();
+  $('#prog').style.width = (p / now.dur * 100).toFixed(1) + '%';
+  if (now.dur - p <= CROSS && AC.state === 'running'){ heardIt(now.k); goTrack(now.k + 1, false); }
 }
 // put a song's name, cover and note everywhere it shows
 function showTrack(k, animate){
@@ -1680,133 +1732,74 @@ function showTrack(k, animate){
   $('#songName').textContent = t.title; $('#songArtist').textContent = t.artist;
   const np = $('#npTitle'); np.textContent = t.title + ' · ' + t.artist;
   if (animate){ np.classList.remove('swap'); void np.offsetWidth; np.classList.add('swap'); }
-  let art = $('#songArt');
-  if (!art){ art = el('img'); art.id = 'songArt'; art.alt = ''; $('#cover').prepend(art); }
-  art.onerror = () => { art.remove(); }; art.src = 'https://i.ytimg.com/vi/' + t.ids[0] + '/hqdefault.jpg';
-  $('#ytLink').href = 'https://youtu.be/' + t.ids[0];
+  const art = $('#songArt'), bg = $('#artBg');
+  art.classList.remove('on'); bg.classList.remove('on');
+  const pic = new Image();
+  pic.onload = () => setTimeout(() => {
+    if (TRACKS[trackIdx] !== t) return;
+    art.src = t.art; bg.style.backgroundImage = 'url("' + t.art + '")'; art.classList.add('on'); bg.classList.add('on');
+  }, animate ? 450 : 0);
+  pic.src = t.art;
   if (songNotes.length) $('#songNote').textContent = songNotes[k] || '';
+  [...$('#plist').children].forEach((li, i) => li.classList.toggle('cur', i === k));
 }
-function markTrack(){ [...$('#plist').children].forEach((li, k) => li.classList.toggle('cur', k === trackIdx)); }
-// change song: the next one starts right away
+// change song: one fades out while the other fades in
 function goTrack(k, byHand){
-  trackIdx = (k + TRACKS.length) % TRACKS.length; ytIds = TRACKS[trackIdx].ids; ytIdx = 0;
-  showTrack(trackIdx, true); markTrack();
-  if (!ytReady) return;
-  wantPlay = true; started = true; userPaused = false; advancing = true; fadingOut = false;
-  clearInterval(fadeTimer); vol = 0; try { yt.setVolume(0); } catch (e) {}
-  loadTrackVideo(ytIds[0]);
-  clearTimeout(advanceWatch);
-  advanceWatch = setTimeout(() => {
-    advancing = false;
-    if (isPlaying() || !cardOpen) return;
-    // the phone held it back: the next touch anywhere starts it
-    toast('แตะตรงไหนก็ได้ เพื่อฟังเพลงต่อนะ 🎵');
-    const go = () => { document.removeEventListener('touchend', go, true); document.removeEventListener('click', go, true); if (!isPlaying()) startPlay(); };
-    document.addEventListener('touchend', go, { capture: true, passive: true }); document.addEventListener('click', go, { capture: true });
-  }, 3500);
-  if (!byHand && cardOpen){
-    const t = TRACKS[trackIdx];
+  k = (k + TRACKS.length) % TRACKS.length;
+  if (!byHand && !BUFS[k] && !LOADING[k]) k = trackIdx; // the other song never came: play this one again
+  const same = k === trackIdx, fade = byHand ? 1.4 : CROSS;
+  stopSong(fade);
+  trackIdx = k; heldAt = 0; userPaused = false; wantPlay = true;
+  showTrack(k, !same); $('#prog').style.width = '0%';
+  if (started && cardOpen && BUFS[k] && AC && AC.state === 'running' && startSong(k, 0, fade, false)) wantPlay = false;
+  else { loadSong(k); maybeStart(); }
+  syncMusic();
+  if (!byHand && !same && cardOpen && !toldNext){
+    toldNext = true;
+    const t = TRACKS[k];
     toast('🎵 ต่อด้วย ' + t.title + ' · ' + t.artist);
-    if (typeof catSay === 'function') setTimeout(() => catSay('เพลงต่อไปมาแล้ว ฟังด้วยกันนะ 🎶'), 900);
+    setTimeout(() => catSay('เพลงต่อไปมาแล้ว ฟังด้วยกันนะ 🎶'), 900);
   }
 }
-// she listened to a whole song: let พี่ know, once a day per song
-function heardIt(t){
+let toldNext = false; // said once, the list goes round and round
+// she heard every song: let พี่ know, once a day
+const HEARD = 'anniv-heard', heardNow = {};
+function heardIt(k){
   if (!cardOpen) return;
-  const day = new Date().toDateString(), key = t.title + '|' + day;
-  if (heardSent[key]) return; heardSent[key] = true;
-  sendToPoom('ฟังเพลงจบ', t.title + ' · ' + t.artist);
+  heardNow[k] = true;
+  if (!TRACKS.every((t, i) => heardNow[i] || !BUFS[i])) return;
+  const day = new Date().toDateString();
+  try { if (localStorage.getItem(HEARD) === day) return; localStorage.setItem(HEARD, day); } catch (e) { if (heardNow.told) return; heardNow.told = true; }
+  sendToPoom('ฟังเพลงจบ', TRACKS.filter((t, i) => heardNow[i]).map(t => t.title).join(' และ '));
 }
-const isPlaying = () => !!(yt && yt.getPlayerState && yt.getPlayerState() === 1);
-function startPlay(){ try { yt.unMute(); if (!advancing){ vol = 100; clearInterval(fadeTimer); } yt.setVolume(vol); yt.playVideo(); } catch (e) {} }
-// once the card is open and the song is playing, tell her to turn the sound up
+// once the song is playing, tell her to turn the sound up
 function announceMusic(){
   if (announced || !cardOpen || !isPlaying()) return;
   announced = true; $('#playHero').classList.remove('nudge');
-  toast('🔊 เปิดเสียงดังๆ นะ');
+  setTimeout(() => toast('🔊 เปิดเสียงดังๆ นะ'), 900);
 }
-function primeMusic(){ if (!songOk || !ytReady || isPlaying()) return; primed = true; wantPlay = true; startPlay(); }
-function unprimeMusic(){ if (!primed) return; primed = false; wantPlay = false; const c = clipFor(trackIdx, ytIds[ytIdx]); try { yt.pauseVideo(); yt.seekTo(c ? c.start : 0, true); } catch (e) {} }
-// the official audio first; if YouTube will not play it here, the next one
-function onYtError(){
-  if (ytIdx + 1 < ytIds.length){
-    ytIdx++;
-    const id = ytIds[ytIdx];
-    $('#ytLink').href = 'https://youtu.be/' + id;
-    if (wantPlay){ loadTrackVideo(id); return; }
-    try { yt.cueVideoById(id); return; } catch (e) {}
-  }
-  // none of this song's copies will play here: move on to the next song if there is one that has not failed
-  TRACKS[trackIdx].bad = true;
-  const next = TRACKS.findIndex((t, k) => k !== trackIdx && !t.bad);
-  if (next >= 0){ goTrack(next, true); return; }
-  songFail();
-}
-function playSong(fromHero){
-  if (!songOk){ window.open($('#ytLink').href, '_blank', 'noopener'); return; }
-  wantPlay = true; started = true;
-  $('#player').classList.add('loading');
-  if (ytReady) startPlay();
-  clearTimeout(playWatch);
-  // some phones want one tap on the video itself; show it if the song has not started
-  playWatch = setTimeout(() => {
-    if (isPlaying() || !songOk) return;
-    $('#player').classList.remove('loading'); $('#player').classList.add('playing');
-    $('#ythint').hidden = false;
-    if (fromHero) setPage(1);
-  }, 2600);
+function playSong(){
+  userPaused = false; wantPlay = true; unlockAudio();
+  if (!songOk){ songOk = true; $('#songHint').hidden = true; }
+  loadSong(trackIdx); maybeStart(); syncMusic();
 }
 function togglePlay(){
-  if (!songOk || !ytReady) return playSong(false);
-  if (isPlaying()){ userPaused = true; yt.pauseVideo(); } else { userPaused = false; started = true; startPlay(); }
+  if (isPlaying()){ userPaused = true; wantPlay = false; heldAt = songPos(); stopSong(.5); clearInterval(musicTimer); syncMusic(); }
+  else playSong();
 }
 function setIcons(playing){
-  $('#toggle').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-  $('#npIcon').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-  $('#heroIcon').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  ['#toggle', '#npIcon', '#heroIcon'].forEach(q => { $(q).innerHTML = playing ? ICON_PAUSE : ICON_PLAY; });
   $('#heroLabel').textContent = playing ? 'กำลังเล่นเพลงของเรา' : (started ? 'เล่นเพลงต่อ' : 'เปิดเพลงของเรา');
 }
 // the small player shows on every page except the first two, where the big controls are
-function updateNp(){ $('#np').classList.toggle('on', started && songOk && pageIdx > 1); }
-function onYt(e){
-  // a wrong answer: the song she primed must not start behind the lock
-  if (e.data === 1 && !cardOpen && !primed){ try { yt.pauseVideo(); } catch (err) {} return; }
-  if (e.data === 0){ // backup: if a song did reach its very end, move on now
-    if (advancing) return;
-    heardIt(TRACKS[trackIdx]);
-    if (TRACKS.length > 1) goTrack(trackIdx + 1, false); else { const c = clipFor(trackIdx, ytIds[ytIdx]); try { yt.seekTo(c ? c.start : 0, true); yt.playVideo(); } catch (err) {} }
-    return;
-  }
-  const playing = e.data === 1;
-  document.body.classList.toggle('music', playing);
-  if (playing) announceMusic();
-  if (playing && advancing){ advancing = false; clearTimeout(advanceWatch); fadeTo(100, 1400); }
-  // if the phone ignored the start time, jump to the chorus now
-  if (playing){ const c = clipFor(trackIdx, ytIds[ytIdx]); try { if (c && yt.getCurrentTime() < c.start - 2) yt.seekTo(c.start, true); } catch (err) {} }
-  if (playing){
-    started = true; wantPlay = false; clearTimeout(playWatch);
-    $('#player').classList.remove('loading'); $('#player').classList.add('playing'); $('#ythint').hidden = true;
-  }
-  setIcons(playing); updateNp();
-  clearInterval(progTimer);
-  if (playing) progTimer = setInterval(() => {
-    try {
-      const d = yt.getDuration(), t = yt.getCurrentTime(), c = clipFor(trackIdx, ytIds[ytIdx]);
-      const pct = c ? (t - c.start) / (c.end - c.start) : (d ? t / d : 0);
-      $('#prog').style.width = Math.max(0, Math.min(100, pct * 100)) + '%';
-    } catch (err) {}
-    watchEnd();
-  }, 250);
+function updateNp(){ const on = started && songOk && pageIdx > 1; $('#np').classList.toggle('on', on); document.body.classList.toggle('np-on', on); }
+function syncMusic(){
+  const on = isPlaying();
+  document.body.classList.toggle('music', on);
+  $('#player').classList.toggle('loading', !on && cardOpen && wantPlay && !!LOADING[trackIdx]);
+  setIcons(on); updateNp();
 }
-function songFail(){
-  songOk = false; wantPlay = false; clearTimeout(playWatch);
-  document.body.classList.remove('music');
-  $('#player').classList.remove('loading', 'playing');
-  $('#ythint').hidden = false; $('#ythint').textContent = 'เพลงเล่นในการ์ดไม่ได้ตอนนี้ กดฟังใน YouTube ได้เลยนะ';
-  $('#ytLink').hidden = false;
-  $('#heroLabel').textContent = 'ฟังเพลงของเราใน YouTube';
-  updateNp();
-}
+function songFail(){ songOk = false; wantPlay = false; $('#songHint').hidden = false; syncMusic(); }
 
 /* ================= the cat: a grey tabby that lives above the dock ================= */
 const CAT_PAL = { G: '#a49d94', S: '#57514b', W: '#f3ede5', P: '#f19ba7', E: '#2a2522' };
@@ -2002,11 +1995,12 @@ function audio(){
   if (!AC){
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     AC = new C();
+    AC.onstatechange = () => { maybeStart(); syncMusic(); };
     // one shared output: a gentle compressor so the sounds can be loud without crackling
     const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 6;
     OUT = AC.createGain(); OUT.gain.value = 1.6; OUT.connect(comp).connect(AC.destination);
   }
-  if (AC.state !== 'running') AC.resume().catch(() => {});
+  if (AC.state !== 'running' && document.visibilityState !== 'hidden') AC.resume().catch(() => {});
   return AC;
 }
 // iPhone only lets sound start inside a tap: call this from the tap itself
@@ -2120,8 +2114,9 @@ function thump(){
 let duckTimer = null;
 function duck(on){
   clearTimeout(duckTimer);
-  const set = v => { try { if (typeof yt !== 'undefined' && yt && yt.setVolume) yt.setVolume(v); } catch (e) {} };
-  if (on) set(30); else duckTimer = setTimeout(() => set(100), 1400);
+  if (!BUS) return;
+  const to = (v, sec) => { const t = AC.currentTime; BUS.gain.cancelScheduledValues(t); BUS.gain.setTargetAtTime(v, t, sec); };
+  if (on) to(.26, .18); else duckTimer = setTimeout(() => to(.85, .7), 1200);
 }
 function purr(){
   const a = audio(); if (!a) return;
