@@ -681,8 +681,8 @@ body.music .eq i{animation-play-state:running}
 <script>
 if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https:' + location.href.slice(5));
 
-const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/70/4a/a2704a1d-b9cf-bba5-bec3-80fbb5f75a99/26UMGIM34735.rgb.jpg/600x600bb.jpg"},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":1,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/40/fd/e440fd70-5716-8365-7b00-2b720b159b48/26UM1IM44410.rgb.jpg/600x600bb.jpg"}]}};
-const SEALED = {"salt":"IS6uRbRScVPIeZBi1kFNDw==","iter":310000,"iv":"P2xdHJrn4Mr4J8tE","data":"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","wraps":[{"iv":"jjHp8AGfcydbBpQa","data":"4cCRHYpvXT2umkvO2s3pSDzpUib29t6Q6ZSePw+/AY/XVt3DpZg5x/uNYzWeL6pp"},{"iv":"iFStdltgjWMam73s","data":"1BZW+fFYWx7msm0uCwwnNq375m5MRMnJIdrqSfquGPK7sBQj2XwRMyLpxF0A/9bD"},{"iv":"7kfLKbyyKQ94iFfP","data":"6BE51c06wzZykHgQo9r1o4llwwI8fw75a9KXJ1h5m/crbRIW0xtMZSNBMym+Dsf1"}]};
+const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/70/4a/a2704a1d-b9cf-bba5-bec3-80fbb5f75a99/26UMGIM34735.rgb.jpg/600x600bb.jpg","loop":{"at":28.6,"back":16.842,"times":4}},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":1,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"art":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/40/fd/e440fd70-5716-8365-7b00-2b720b159b48/26UM1IM44410.rgb.jpg/600x600bb.jpg","loop":{"at":28.6,"back":21.111,"times":3}}]}};
+const SEALED = {"salt":"0n3C3e+zpNHoTL7WtSXGhA==","iter":310000,"iv":"DL7PGKlvGpfUpDi+","data":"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","wraps":[{"iv":"c7QzHK0pzLP7BeHr","data":"9XCTTQ2ljbUknp8AZl/EGQJba7Ay3shVX2UVWTO4ygYq3aGHU1pyVh8751vgfsuQ"},{"iv":"nzf2xS5xy7QljCRt","data":"N0LzKB+V8tsP8fBq4JUZ7KCib4qif1xHv9/+2zKdqSNE6KvFhs9UrluDHSYVqOv4"},{"iv":"MdPHFNM1v6aPuqFJ","data":"uj8we2HtZxgpmqmwC+xjAyecgXcIoJggzjJrINnqh+cwVxepYOmPgsF/VzHBl5uh"}]};
 
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1072,7 +1072,6 @@ function start(D, returning){
   const first = new Date(D.firstMessage);
   const self = D.self || 'เรา';
   SELF = self;
-  TOPIC = (D.push && D.push.topic) || '';
   const fmt = first.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
   $('#nTo').textContent = D.to; $('#nFrom').textContent = D.from;
   $('#since').textContent = 'ตั้งแต่ ' + fmt;
@@ -1416,31 +1415,32 @@ const readBox = () => { try { return JSON.parse(localStorage.getItem(OUTBOX) || 
 const writeBox = b => { try { localStorage.setItem(OUTBOX, JSON.stringify(b.slice(-30))); } catch (e) {} };
 const stamp = () => new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
 const formBody = it => new URLSearchParams({ 'form-name': 'from-dew', type: it.type, message: it.message, when: it.when, 'bot-field': '' });
-// away from Netlify there is no server in between: the card writes straight to พี่'s ntfy channel.
-// The channel name comes out of the locked content, so it exists only after the right answers.
-let TOPIC = '';
-const DIRECT = !/\.netlify\.app$/.test(location.hostname) && location.hostname !== 'localhost';
-const NTFY = 'https://ntfy.sh/';
-const PUSH_TITLES = { 'คูปอง': '🎟️ ดิวใช้คูปอง', 'ตอบจดหมาย': '💌 ดิวตอบจดหมาย', 'ฟังเพลงจบ': '🎧 ดิวฟังเพลงจบแล้ว' };
-const pushBody = (title, message, priority) => JSON.stringify({ topic: TOPIC, title, message, priority });
-function heartsPush(c, total){
-  const parts = [];
-  if (c.love) parts.push('💗 หัวใจ ' + c.love + ' ดวง');
-  if (c.miss) parts.push('🥺 คิดถึง ' + c.miss + ' ครั้ง');
-  if (c.cat) parts.push('🐱 แมว ' + c.cat + ' ครั้ง');
-  return pushBody('💗 ดิวกดส่งมาให้', parts.join('  ·  ') + '\nรวมทั้งหมด ' + total.toLocaleString('en-US') + ' ดวง', 3);
+// Everything for พี่ goes through the small server on Netlify, which passes it to his phone
+// (ntfy takes no messages straight from a web page). From another address the answer cannot be read,
+// so first make sure the server is awake: a small picture from it loads only if it is.
+const AWAY = !/\.netlify\.app$/.test(location.hostname) && location.hostname !== 'localhost';
+const HOME = AWAY ? 'https://dew-and-poom.netlify.app' : '';
+let awakeAt = 0;
+function serverAwake(){
+  if (!AWAY || Date.now() - awakeAt < 60000) return Promise.resolve();
+  return new Promise((ok, no) => {
+    const pic = new Image(), t = setTimeout(() => no(new Error('server asleep')), 8000);
+    pic.onload = () => { clearTimeout(t); awakeAt = Date.now(); ok(); };
+    pic.onerror = () => { clearTimeout(t); no(new Error('server asleep')); };
+    pic.src = HOME + '/icon-192.png?t=' + Date.now();
+  });
 }
 async function post(it){
-  if (DIRECT){
-    const r = await fetch(NTFY, { method: 'POST', body: pushBody(PUSH_TITLES[it.type] || '💗 ดิวส่งอะไรมาให้', it.message + (it.when ? '\n' + it.when : ''), 4), keepalive: true });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+  if (AWAY){
+    await serverAwake();
+    await fetch(HOME + '/', { method: 'POST', mode: 'no-cors', body: formBody(it), keepalive: true });
     return;
   }
   const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: formBody(it).toString() });
   if (!r.ok) throw new Error('HTTP ' + r.status);
 }
 // anything that could not go out waits on the phone and goes when the network is back
-const canSend = () => cardOpen && (!DIRECT || !!TOPIC); // the channel is known only after the right answers
+const canSend = () => cardOpen;
 let flushing = false;
 async function flush(){
   if (flushing || !canSend()) return;
@@ -1451,13 +1451,15 @@ async function flush(){
       const it = readBox()[0]; if (!it) break;
       await post(it); writeBox(readBox().slice(1));
     }
-  } catch (e) {}
+  } catch (e) { retryFlush(); }
   flushing = false;
 }
+let flushTimer = null;
+function retryFlush(){ clearTimeout(flushTimer); flushTimer = setTimeout(flush, 20000); }
 addEventListener('online', () => { flush(); sendHearts(false); });
 function sendToPoom(type, message){
   const it = { type, message, when: stamp() };
-  return post(it).then(() => true, () => { writeBox(readBox().concat(it)); return false; });
+  return post(it).then(() => true, () => { writeBox(readBox().concat(it)); retryFlush(); return false; });
 }
 let toastTimer = null;
 function toast(text){
@@ -1466,7 +1468,7 @@ function toast(text){
 }
 
 // hearts she sends are gathered for a moment and reach him as one notification, fast
-const NOTIFY = '/.netlify/functions/notify';
+const NOTIFY = HOME + '/.netlify/functions/notify';
 // waiting hearts are kept on the phone too, so closing the app never loses them
 const PENDING = 'anniv-hearts-pending';
 const readPending = () => { try { const p = JSON.parse(localStorage.getItem(PENDING) || '{}'); return { love: +p.love || 0, miss: +p.miss || 0, cat: +p.cat || 0 }; } catch (e) { return { love: 0, miss: 0, cat: 0 }; } };
@@ -1490,19 +1492,20 @@ async function sendHearts(leaving){
   clearTimeout(heartsTimer); heartsTimer = null;
   if (!pendingCount() || !canSend()) return;
   if (sending && !leaving) return; // the request in flight reschedules when it ends
-  const counts = pending, url = DIRECT ? NTFY : NOTIFY, type = DIRECT ? 'text/plain' : 'application/json';
-  const body = DIRECT ? heartsPush(counts, totalHearts()) : JSON.stringify({ kind: 'hearts', counts, total: totalHearts() });
+  const counts = pending, type = AWAY ? 'text/plain' : 'application/json';
+  const body = JSON.stringify({ kind: 'hearts', counts, total: totalHearts() });
   if (leaving){
     // the app is going to the background: hand them over in one go
-    if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type }))){ pending = { love: 0, miss: 0, cat: 0 }; heartsFirst = 0; savePending(); }
+    if (navigator.sendBeacon && navigator.sendBeacon(NOTIFY, new Blob([body], { type }))){ pending = { love: 0, miss: 0, cat: 0 }; heartsFirst = 0; savePending(); }
     return;
   }
   pending = { love: 0, miss: 0, cat: 0 }; heartsFirst = 0; savePending();
   sending = true;
   let ok = false;
   try {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': type }, body, keepalive: true });
-    ok = r.ok;
+    await serverAwake();
+    const r = await fetch(NOTIFY, { method: 'POST', mode: AWAY ? 'no-cors' : 'same-origin', headers: { 'Content-Type': type }, body, keepalive: true });
+    ok = AWAY || r.ok;
   } catch (e) {
     // a request cut off while the app was closing has usually arrived already: don't count it twice
     if (document.visibilityState === 'hidden') ok = true;
@@ -1683,20 +1686,41 @@ function curve(from, to, shape){
 }
 const SWELL = x => x * x * (3 - 2 * x) * (.35 + .65 * x);   // very soft at first, then opens up
 const EASE_IN = x => Math.sin(x * Math.PI / 2), EASE_OUT = x => 1 - Math.cos(x * Math.PI / 2);
+// a preview is 30 seconds; to last about a minute and a half it goes back exactly 8 bars,
+// where the beat and the chords are the same, so the ear does not catch the turn.
+// Each piece: when it comes in, where in the preview it starts, how long it plays.
+const SEAM = .4;
+function pieces(k){
+  const d = BUFS[k].duration, L = TRACKS[k].loop;
+  if (!L || L.at + SEAM > d || L.back >= L.at) return [{ at: 0, from: 0, len: d }];
+  const out = [{ at: 0, from: 0, len: L.at + SEAM }];
+  for (let i = 0; i < L.times; i++) out.push({ at: L.at + i * L.back, from: L.at - L.back, len: i === L.times - 1 ? d - (L.at - L.back) : L.back + SEAM });
+  return out;
+}
 function startSong(k, off, fade, intro){
   const a = audio(), buf = BUFS[k]; if (!a || !buf) return false;
-  const src = a.createBufferSource(), gain = a.createGain(), lp = a.createBiquadFilter();
+  const gain = a.createGain(), lp = a.createBiquadFilter();
   const t = a.currentTime + .04, lvl = TRACKS[k].gain || 1;
-  src.buffer = buf; lp.type = 'lowpass'; lp.Q.value = .2;
+  off = off || 0; lp.type = 'lowpass'; lp.Q.value = .2;
   gain.gain.setValueAtTime(0, a.currentTime);
   gain.gain.setValueCurveAtTime(curve(0, lvl, intro ? SWELL : EASE_IN), t, fade);
   // the very first time it also opens from warm and far away to clear and close
   lp.frequency.setValueAtTime(intro ? 420 : 20000, t);
   if (intro) lp.frequency.exponentialRampToValueAtTime(20000, t + fade * .92);
-  src.connect(lp).connect(gain).connect(musicBus(a));
-  src.start(t, off || 0);
-  const me = now = { k, src, gain, t0: t, off: off || 0, dur: buf.duration, lvl };
-  src.onended = () => { if (now === me){ heardIt(k); goTrack(k + 1, false); } }; // only if the change below was missed
+  lp.connect(gain).connect(musicBus(a));
+  const all = pieces(k), end = all[all.length - 1], dur = end.at + end.len, srcs = [];
+  all.forEach((p, i) => {
+    if (off >= p.at + p.len - .05) return; // already past this piece
+    const src = a.createBufferSource(), g = a.createGain(), late = Math.max(0, off - p.at), when = t + Math.max(0, p.at - off), out = t + p.at + p.len - off;
+    src.buffer = buf;
+    if (i > 0 && !late) g.gain.setValueCurveAtTime(curve(0, 1, EASE_IN), when, SEAM);
+    if (i < all.length - 1 && out - SEAM > a.currentTime) g.gain.setValueCurveAtTime(curve(1, 0, EASE_OUT), out - SEAM, SEAM);
+    src.connect(g).connect(lp);
+    src.start(when, p.from + late, p.len - late);
+    srcs.push(src);
+  });
+  const me = now = { k, srcs, gain, t0: t, off, dur, lvl };
+  srcs[srcs.length - 1].onended = () => { if (now === me){ heardIt(k); goTrack(k + 1, false); } }; // only if the change below was missed
   heldAt = 0; started = true;
   clearInterval(musicTimer); musicTimer = setInterval(watchSong, 200);
   return true;
@@ -1704,15 +1728,15 @@ function startSong(k, off, fade, intro){
 function stopSong(fade){
   if (!now) return;
   const s = now, a = AC, t = a.currentTime; now = null;
-  s.src.onended = null;
+  s.srcs[s.srcs.length - 1].onended = null;
   const at = Math.max(t, s.t0);
   let level = s.gain.gain.value;
   try {
     s.gain.gain.cancelScheduledValues(0);
     s.gain.gain.setValueAtTime(level, t);
     s.gain.gain.setValueCurveAtTime(curve(level, 0, EASE_OUT), t + .005, fade);
-    s.src.stop(at + fade + .1);
-  } catch (e) { try { s.src.stop(); } catch (err) {} }
+    s.srcs.forEach(x => x.stop(at + fade + .1));
+  } catch (e) { s.srcs.forEach(x => { try { x.stop(); } catch (err) {} }); }
 }
 // starts the song as soon as everything is there: card open, song loaded, sound allowed
 function maybeStart(){
