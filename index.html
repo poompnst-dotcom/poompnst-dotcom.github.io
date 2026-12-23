@@ -31,7 +31,7 @@
   --shadow:rgba(110,26,51,.32);
   --serif:'Anuphan',system-ui,-apple-system,sans-serif; --sans:'Anuphan',system-ui,-apple-system,sans-serif;
   --num:'Cormorant Garamond','Anuphan',serif; --hand:'Anuphan',system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.3,1.45,.5,1);
+  --ease:cubic-bezier(.32,.72,0,1); --spring:cubic-bezier(.3,1.16,.4,1);
   --dock-h:62px; --dock-gap:max(16px,env(safe-area-inset-bottom));
 }
 @media (prefers-color-scheme: dark){
@@ -106,6 +106,8 @@ html.locked,html.locked body{overflow:hidden}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.4s ease-in-out infinite}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
 .err{min-height:26px;margin-top:12px;font-size:15px;font-weight:600;color:var(--rose)}
+.again .field,.again .err{display:none}
+.again .lead{margin-bottom:14px}
 .shake{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
@@ -114,29 +116,31 @@ html.locked,html.locked body{overflow:hidden}
 html,body{height:100%;overscroll-behavior:none}
 #card{position:fixed;inset:0}
 .pages{position:absolute;inset:0;overflow:hidden}
-.page{position:absolute;inset:0;padding:0;opacity:0;pointer-events:none;transform:translate3d(0,56px,0) scale(.97);transition:opacity .55s var(--ease),transform .8s var(--ease);will-change:transform,opacity}
-.page.above{transform:translate3d(0,-56px,0) scale(.97)}
-.page.active{opacity:1;pointer-events:auto;transform:none}
-.page.no-anim{transition:none}
-.page-in{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;padding:calc(max(env(safe-area-inset-top),10px) + 52px) 22px calc(var(--dock-h) + var(--dock-gap) + 14px)}
+.page{position:absolute;inset:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.page.near{visibility:visible}
+.page.active{visibility:visible;pointer-events:auto}
+.page-in{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;padding:calc(max(env(safe-area-inset-top),10px) + 62px) 22px calc(var(--dock-h) + var(--dock-gap) + 34px)}
 .page-in::-webkit-scrollbar{display:none}
 /* text that scrolls under the top pill and the bottom buttons fades instead of being cut */
 .page-in{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 calc(max(env(safe-area-inset-top),10px) + 50px),#000 calc(100% - var(--dock-h) - var(--dock-gap) - 6px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 calc(max(env(safe-area-inset-top),10px) + 50px),#000 calc(100% - var(--dock-h) - var(--dock-gap) - 6px),transparent 100%)}
 .page-body{margin:auto 0;width:min(560px,100%);align-self:center}
 .center{text-align:center}
 .kicker{font-family:var(--num);font-style:italic;font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--rose);text-align:center;margin-bottom:2px;font-variant-numeric:lining-nums}
-.page .rise{opacity:0}
-.opened .page.active .rise{animation:rise2 .85s var(--ease) both;animation-delay:calc(var(--i,0) * 110ms + 160ms)}
-@keyframes rise2{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+body:not(.opened) .rise{opacity:0}
+.opened .hero .rise{animation:rise2 .9s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+@keyframes rise2{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .dots{position:fixed;right:max(4px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:44;display:flex;flex-direction:column;opacity:0;transition:opacity .6s}
 .opened .dots{opacity:1}
 .dots button{width:18px;height:18px;padding:6px;border-radius:9px;background:var(--line);background-clip:content-box;transition:height .4s var(--spring),background-color .3s}
 .dots button.on{height:34px;background-color:var(--rose)}
-.next{display:flex;flex-direction:column;align-items:center;margin:16px auto 0;padding:6px 18px;font-size:15px;color:var(--muted)}
-.next .chev{transform:rotate(-135deg);margin:0 0 -3px}
-.next .chev:nth-of-type(1){animation-delay:.3s}
-.next .chev:nth-of-type(2){animation-delay:0s}
-.next span{margin-top:8px}
+.swipehint{margin-top:26px;font-size:15px;color:var(--muted)}
+.gonext{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--dock-gap) + 8px);z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 26px -16px var(--shadow);color:var(--rose);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.opened .gonext{opacity:1;transform:none;pointer-events:auto;transition-delay:.9s}
+.gonext svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:nudgeDown 3.6s ease-in-out infinite}
+.gonext:active{transform:scale(.92);transition-delay:0s}
+.gonext.wait{opacity:.35;transition-delay:0s}
+.gonext.end{opacity:0;transform:translateY(16px);pointer-events:none;transition-delay:0s}
+@keyframes nudgeDown{0%,55%,100%{transform:none}70%{transform:translateY(4px)}85%{transform:none}}
 .big{font-family:var(--num);font-style:italic;font-weight:600;font-size:clamp(130px,40vw,240px);line-height:.9;padding:0 .1em;background:var(--num-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums}
 .big small{font-family:var(--serif);font-style:normal;font-weight:600;font-size:.2em;margin-left:.04em}
 .names{font-family:var(--serif);font-weight:700;font-size:clamp(30px,8.4vw,38px);line-height:1.35;margin-top:6px}
@@ -147,8 +151,6 @@ html,body{height:100%;overscroll-behavior:none}
 .chip{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:17px;font-weight:600;color:var(--accent);box-shadow:0 12px 28px -20px var(--shadow);font-variant-numeric:tabular-nums}
 .chip .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--rose);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(184,57,90,.5)}100%{box-shadow:0 0 0 10px rgba(184,57,90,0)}}
-.chev{display:block;width:11px;height:11px;border-right:2px solid var(--rose);border-bottom:2px solid var(--rose);border-radius:0 0 2px 0;transform:rotate(45deg);opacity:.12;animation:chev 2.4s ease-in-out infinite}
-@keyframes chev{0%,70%,100%{opacity:.12}30%{opacity:.95}}
 
 h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(26px,7.2vw,34px);line-height:1.3;text-align:center}
 .sub{text-wrap:balance;text-align:center;color:var(--muted);font-size:16px;margin:4px 0 18px}
@@ -208,19 +210,25 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 
 .letterbox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 22px 26px;box-shadow:0 30px 60px -44px var(--shadow);cursor:pointer}
 .letterbox::before{content:"";position:absolute;inset:8px;border:1px dashed var(--blush);border-radius:17px;pointer-events:none}
-.letterbox.unfold{transform-origin:50% 0;animation:unfold 1.35s var(--ease) both}
-@keyframes unfold{0%{opacity:0;transform:perspective(1100px) translateY(-30px) rotateX(-78deg) scaleY(.4)}45%{opacity:1}70%{transform:perspective(1100px) rotateX(8deg) scaleY(1.01)}100%{opacity:1;transform:none}}
 .letterbox .crease{position:absolute;inset:0;border-radius:24px;pointer-events:none;background:linear-gradient(transparent 32.6%,rgba(110,26,51,.09) 33.3%,transparent 34%,transparent 65.9%,rgba(110,26,51,.09) 66.6%,transparent 67.3%);animation:creasefade 2.6s ease-out forwards}
 @keyframes creasefade{0%,30%{opacity:1}100%{opacity:.25}}
 .letter p{font-family:var(--serif);font-size:18px;line-height:1.85;font-weight:400;margin-bottom:14px;transition:opacity .6s}
-.letter.focus p.past{opacity:.5}
-.letter .w{display:inline-block;animation:wIn .55s var(--ease) both}
-@keyframes wIn{0%{opacity:0;transform:translateY(.45em);filter:blur(3px);color:var(--rose)}60%{opacity:1;filter:none;color:var(--rose)}100%{opacity:1;transform:none;filter:none}}
+.letter.focus p.past{opacity:.48}
+.page-body.top{margin-top:0}
+.letter .w{display:inline-block;opacity:0}
+.letter p.go .w{animation:wIn .7s var(--ease) both}
+.letter p.fast .w{animation-duration:.22s;animation-delay:0s!important}
+.letter.all .w{opacity:1;animation:none}
+@keyframes wIn{0%{opacity:0;transform:translate3d(0,.5em,0);color:var(--rose)}55%{color:var(--rose)}100%{opacity:1;transform:none}}
 .letter p.greet{font-family:var(--hand);color:var(--accent);font-weight:600;font-size:24px;line-height:1.5;letter-spacing:-.01em}
-.letter p.sign{position:relative;width:max-content;margin:4px 0 0 auto;font-family:var(--hand);font-weight:600;font-size:22px;line-height:1.5;color:var(--accent);clip-path:inset(-20% 100% -40% 0);animation:sign 1.5s cubic-bezier(.5,0,.3,1) .1s forwards}
+.letter p.sign{position:relative;width:max-content;margin:4px 0 0 auto;font-family:var(--hand);font-weight:600;font-size:22px;line-height:1.5;color:var(--accent);clip-path:inset(-20% 100% -40% 0)}
+.letter p.sign.go{animation:sign 1.5s cubic-bezier(.5,0,.3,1) .1s forwards}
+.letter.all p.sign{animation:none;clip-path:none}
 @keyframes sign{to{clip-path:inset(-20% -10% -40% 0)}}
 .letter p.sign svg{position:absolute;left:-4%;bottom:-6px;width:108%;height:16px;overflow:visible}
-.letter p.sign path{fill:none;stroke:var(--rose);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) 1.3s forwards}
+.letter p.sign path{fill:none;stroke:var(--rose);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.letter p.sign.go path{animation:draw 1s var(--ease) 1.3s forwards}
+.letter.all p.sign path{animation:none;stroke-dashoffset:0}
 @keyframes draw{to{stroke-dashoffset:0}}
 .readhint{text-align:center;font-size:13px;color:var(--muted);margin-top:6px;opacity:0;transition:opacity .5s}
 .readhint.on{opacity:.85}
@@ -255,8 +263,6 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 .envelope.split .sh.l{transform:translate(-26px,70px) rotate(-60deg);opacity:0}
 .envelope.split .sh.r{transform:translate(24px,76px) rotate(55deg);opacity:0}
 .envelope.split .glint{display:none}
-.envelope.open .efl{animation:flap 1.05s cubic-bezier(.45,0,.2,1) forwards}
-@keyframes flap{0%{transform:scaleY(1)}48%{transform:scaleY(.04);filter:brightness(.85)}100%{transform:scaleY(-1)}}
 .envelope.flipped .efl{z-index:1}
 .envelope.flipped .efl .fo{opacity:0}
 .envelope.flipped .efl .fi{opacity:1}
@@ -265,8 +271,7 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 .envelope.rise-out .ep{transform:translateY(-52%)}
 .envelope .eb,.envelope .ef,.envelope .efl{transition:opacity .7s}
 .envelope.out .eb,.envelope.out .ef,.envelope.out .efl{opacity:0}
-.envelope.out .ep{z-index:8;transform:translateY(-40%) scale(1.06);box-shadow:0 24px 40px -22px var(--shadow)}
-.envelope.gone{transform:translateY(110px);opacity:0}
+.envelope.out .ep{z-index:8;color:transparent;background-image:none}
 .envelope.nudge .wobble{animation:envnudge .6s}
 @keyframes envnudge{20%{transform:rotate(-6deg) scale(1.04)}40%{transform:rotate(6deg) scale(1.04)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
 .envhint{text-align:center;color:var(--muted);font-size:16px}
@@ -481,7 +486,7 @@ body.music .eq i{animation-play-state:running}
 
 <div id="card">
   <div class="pages" id="pages">
-    <section class="page active" aria-label="หน้าแรก">
+    <section class="page active hero" aria-label="หน้าแรก">
       <div class="page-in"><div class="page-body center">
         <div class="eyebrow rise" style="--i:0" id="eyebrow">Our Anniversary</div>
         <div class="big rise" style="--i:1"><span id="years">0</span><small>ปี</small></div>
@@ -489,7 +494,7 @@ body.music .eq i{animation-play-state:running}
         <div class="since rise" style="--i:3" id="since"></div>
         <div class="rise" style="--i:4"><div class="chip"><span class="dot"></span><span id="chip"></span></div></div>
         <div class="rise" style="--i:5"><button class="playhero" id="playHero" hidden><span class="pi" id="heroIcon"></span><span id="heroLabel">เปิดเพลงของเรา</span></button></div>
-        <button class="next rise" style="--i:7" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i><span>ปัดขึ้นช้าๆ เพื่อไปต่อนะ</span></button>
+        <p class="swipehint rise" style="--i:7">ปัดขึ้นเพื่อดูต่อ</p>
       </div></div>
     </section>
 
@@ -500,7 +505,6 @@ body.music .eq i{animation-play-state:running}
         <p class="sub rise" style="--i:2">แตะเพื่อพลิกดูข้างหลัง ปัดไปดูใบต่อไป</p>
         <div class="photos" id="photos"></div>
         <div class="cdots" id="pdots"></div>
-        <button class="next rise" style="--i:5" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i></button>
       </div></div>
     </section>
 
@@ -508,7 +512,7 @@ body.music .eq i{animation-play-state:running}
       <div class="page-in"><div class="page-body">
         <div class="kicker rise" style="--i:0">03 / 08</div>
         <h2 class="rise" style="--i:1">เราอยู่ด้วยกันมาแล้ว</h2>
-        <p class="sub rise" style="--i:2">นับจากข้อความแรก และยังนับต่อทุกวินาที</p>
+        <p class="sub rise" style="--i:2">นับตั้งแต่คืนที่เธอทักมา</p>
         <button class="ring rise" style="--i:3" id="ring" type="button" aria-label="เวลาที่อยู่ด้วยกัน">
           <svg viewBox="0 0 240 240" aria-hidden="true">
             <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d97a91"/><stop offset="1" stop-color="#b8395a"/></linearGradient></defs>
@@ -527,8 +531,7 @@ body.music .eq i{animation-play-state:running}
           <div><b class="odo" id="cm">0</b><span>นาที</span></div>
           <div><b class="odo" id="cs">0</b><span>วินาที</span></div>
         </div>
-        <p class="beats rise" style="--i:5"><span id="beatsLabel">หัวใจเต้นมาแล้ว</span> <b class="odo" id="beats">0</b> <span>ครั้ง</span></p>
-        <button class="next rise" style="--i:5" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i></button>
+        <p class="beats rise" style="--i:5"><span>รวมแล้ว</span> <b class="odo" id="beats">0</b> <span>วินาที</span></p>
       </div></div>
     </section>
 
@@ -538,7 +541,6 @@ body.music .eq i{animation-play-state:running}
         <h2 class="rise" style="--i:1">ตัวเลขของเรา</h2>
         <p class="sub rise" style="--i:2">แตะการ์ดเล่นได้นะ</p>
         <div class="stats rise" style="--i:3" id="stats"></div>
-        <button class="next rise" style="--i:5" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i></button>
       </div></div>
     </section>
 
@@ -546,9 +548,8 @@ body.music .eq i{animation-play-state:running}
       <div class="page-in"><div class="page-body">
         <div class="kicker rise" style="--i:0">05 / 08</div>
         <h2 class="rise" style="--i:1">เส้นทางของเรา</h2>
-        <p class="sub rise" style="--i:2">จากข้อความเดียว จนถึงวันนี้</p>
+        <p class="sub rise" style="--i:2">ตั้งแต่ปี 2018 ถึงตอนนี้</p>
         <div class="timeline" id="timeline"></div>
-        <button class="next rise" style="--i:4" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i></button>
       </div></div>
     </section>
 
@@ -570,7 +571,6 @@ body.music .eq i{animation-play-state:running}
             <div class="sentnote" id="replySent" hidden></div>
           </div>
         </div>
-        <button class="next" id="letterNext" type="button" aria-label="หน้าถัดไป" hidden><i class="chev"></i><i class="chev"></i></button>
       </div></div>
     </section>
 
@@ -581,7 +581,6 @@ body.music .eq i{animation-play-state:running}
         <p class="sub rise" style="--i:2" id="couponSub"></p>
         <div class="carousel rise" style="--i:3" id="coupons"></div>
         <div class="cdots rise" style="--i:4" id="cdots"></div>
-        <button class="next rise" style="--i:5" type="button" aria-label="หน้าถัดไป"><i class="chev"></i><i class="chev"></i></button>
       </div></div>
     </section>
 
@@ -620,6 +619,7 @@ body.music .eq i{animation-play-state:running}
     </section>
   </div>
   <nav class="dots" id="dots" aria-label="หน้า"></nav>
+  <button class="gonext" id="goNext" type="button" aria-label="หน้าถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 
   <nav class="dock" id="dock" aria-label="ส่งความรู้สึก">
     <button class="fab main" data-kind="love" aria-label="ส่งหัวใจ">
@@ -652,8 +652,8 @@ body.music .eq i{animation-play-state:running}
 <script>
 if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https:' + location.href.slice(5));
 
-const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"part":0,"key":58},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":0.8,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"part":1,"key":57},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","part":2,"gain":0.93,"key":62,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/dc/9e/30dc9ee7-2d09-9c87-b60a-3ed7c9c9ce37/mzaf_2761931988912772344.plus.aac.p.m4a"]},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","part":2,"gain":1.15,"key":62,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/e2/a8/5ce2a867-e2ab-e1b9-333b-cab23a8badc8/mzaf_6186777503505749131.plus.aac.p.m4a"]}]}};
-const SEALED = {"salt":"0gFV/4QmvcJIGUEEN81Vtw==","iter":310000,"iv":"WXFcZy7IpbV+57rm","data":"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","wraps":[{"iv":"Q69snY2Jd0wubkTl","data":"+4kk+/4Jn2CiPzJUDNMW4q5RoeXIcBbJzbwFusfsNl2s/5wEEmFdIG4erQSDgYpi"},{"iv":"N8YraLaBOr8NV4Rq","data":"KuoRFG0f3soZgCumMLAEwMZS/NVNE8Xfe7Hhjti9Oq89VFuwQH/XeEqe/hTbOtTV"},{"iv":"kZHX8paPJ23MER4q","data":"H25SmjanJjejMYIwRJ1pZHTRza5opo65TBKgxeLzbj+lL+81dTFRoe8VKSet/dDh"}]};
+const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"part":0,"key":58},{"title":"Milky Way","artist":"fellow fellow, PUN","src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/20/83/db2083cb-71f1-9b2c-a8ca-19af5e8adb8b/mzaf_17932640727545290104.plus.aac.p.m4a"],"part":0,"gain":0.82,"key":58},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":0.8,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"part":1,"key":57},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","part":2,"gain":0.93,"key":62,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/dc/9e/30dc9ee7-2d09-9c87-b60a-3ed7c9c9ce37/mzaf_2761931988912772344.plus.aac.p.m4a"]},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","part":2,"gain":1.15,"key":62,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/e2/a8/5ce2a867-e2ab-e1b9-333b-cab23a8badc8/mzaf_6186777503505749131.plus.aac.p.m4a"]}]}};
+const SEALED = {"salt":"YS7cJ8vXCSUDqomD6aNaKQ==","iter":310000,"iv":"Ss3qCqzuVOwR6lbE","data":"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","wraps":[{"iv":"zqLwpR2CcGd1FVm7","data":"X0xQjmXV0QWCAuzKfreXKDc023IopVGdzlT1qi1E5irbHKo/XrTkpjw5dr9awNC5"},{"iv":"yutK68ZU7K7imxKY","data":"ibr2EXHjNxEM1rRGezAt/iCb1nNC28lX/2VQR4SzdiGoAIeSbyOaIz/pJJiT56G5"},{"iv":"lH/Odpo/K/fCeBt/","data":"dFIEoiUENg8VMVK8hi4+N6ES5v3mHPrg5N5WJXfGT8K7K/PeBy7x9iKu5DQVq7sR"}]};
 
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -893,6 +893,7 @@ $('#lockform').addEventListener('submit', async e => {
   e.preventDefault();
   const go = $('#go');
   if (go.disabled) return;
+  if (BACK){ go.disabled = true; unlockAudio(); opening(BACK, true); return; }
   go.disabled = true; go.textContent = 'กำลังเปิด...'; $('#err').textContent = '';
   if (document.activeElement) document.activeElement.blur();
   unlockAudio(); // still inside her tap: phones only let sound start here
@@ -908,12 +909,15 @@ $('#lockform').addEventListener('submit', async e => {
     return;
   }
   remember(res.raw);
-  $('.lockcard').classList.add('opening');
-  const r = $('.env').getBoundingClientRect();
-  loveBurst(r.left + r.width / 2, r.top + r.height / 2, 'love', 16);
-  setTimeout(() => showCard(res.data), 900);
+  opening(res.data);
 });
 
+function opening(D, returning){
+  $('.lockcard').classList.add('opening');
+  const r = $('.env').getBoundingClientRect();
+  loveBurst(r.left + r.width / 2, r.top + r.height / 2, 'love', returning ? 9 : 16);
+  setTimeout(() => showCard(D, returning), returning ? 620 : 900);
+}
 function showCard(D, returning){
   const lock = $('#lock');
   scrollTo(0, 0);
@@ -921,6 +925,11 @@ function showCard(D, returning){
   if (pendingCount()) setTimeout(() => sendHearts(false), 2000); // hearts left over from last time
   start(D, returning);
   document.body.classList.add('opened');
+  if (returning) try { // same visit: back to the page she was on
+    const at = JSON.parse(sessionStorage.getItem(AT) || 'null');
+    if (at && at.read){ openLetterNow(); if (at.i === 5) playPart(1); }
+    if (at && at.i > 0 && at.i < PAGES.length) setPage(at.i, 0);
+  } catch (e) {}
   document.documentElement.classList.remove('locked');
   if (lock.classList.contains('on')){
     lock.classList.add('leaving');
@@ -978,18 +987,24 @@ function setupTheme(){
   // when she has not picked one, follow the phone live
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!root.dataset.theme) syncThemeColor(); }); } catch (e) {}
 }
+let BACK = null; // the card, already unlocked on this phone
 async function boot(){
   setupTheme();
   // ?reset in the address starts this phone fresh: hearts, coupons, saved unlock
   if (/[?&]reset\b/.test(location.search)){
     try { ['anniv-card-key', 'anniv-hearts-total', 'anniv-hearts-pending', 'anniv-coupons', 'anniv-coach-seen', 'anniv-outbox', 'anniv-heard'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+    try { sessionStorage.removeItem('anniv-at'); } catch (e) {}
     history.replaceState(null, '', location.pathname);
   }
   setupMusic(LOCK.music);
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch (e) {}
   if (saved){
-    try { showCard(await openWith(b64d(saved)), true); return; } catch (e) { forget(); } // the card was rebuilt with a new key
+    try { BACK = await openWith(b64d(saved)); } catch (e) { forget(); } // the card was rebuilt with a new key
+  }
+  if (BACK){
+    const f = $('#lockform'); f.classList.add('again'); f.querySelectorAll('input').forEach(i => { i.disabled = true; });
+    f.querySelector('h1').textContent = 'สวัสดีงับเธอ'; $('#hint').textContent = 'แตะเพื่อเปิดการ์ด';
   }
   document.documentElement.classList.add('locked');
   $('#lock').classList.add('on');
@@ -1039,8 +1054,10 @@ function tilt(node){
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => node.addEventListener(ev, reset));
 }
 
+// Thai time, wherever the phone thinks it is
+const thai = d => new Date(d.getTime() + (420 + d.getTimezoneOffset()) * 60000);
 function start(D, returning){
-  const first = new Date(D.firstMessage);
+  const first = thai(new Date(D.firstMessage));
   const self = D.self || 'เรา';
   SELF = self;
   const fmt = first.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -1049,10 +1066,10 @@ function start(D, returning){
   document.title = D.to + ' & ' + D.from + ' 💗';
   $('#foot').textContent = 'ด้วยรัก จาก' + (D.fromCall || D.from);
   $('#letterTitle').textContent = 'จดหมายจาก' + self;
-  $('#letterSub').textContent = 'เขียนไว้ให้' + D.to + 'คนเดียว';
+  $('#letterSub').textContent = 'เขียนไว้ให้เธอคนเดียว';
 
   // this year's anniversary, as a whole day
-  const now = new Date();
+  const now = thai(new Date());
   const dayStart = new Date(first); dayStart.setFullYear(now.getFullYear()); dayStart.setHours(0, 0, 0, 0);
   const dayEnd = new Date(dayStart); dayEnd.setDate(dayEnd.getDate() + 1);
   const yearsThis = now.getFullYear() - first.getFullYear();
@@ -1062,14 +1079,20 @@ function start(D, returning){
   $('#eyebrow').textContent = (isDay ? 'Happy ' : 'Our ') + ordinal(shownYears) + ' Anniversary';
   countUp($('#years'), shownYears, 1600);
 
+  const midnight = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+  const daysApart = (a, b) => Math.round((midnight(b) - midnight(a)) / 86400000);
   function chipText(){
-    const n = new Date();
+    const n = thai(new Date());
     if (n >= dayStart && n < dayEnd) return 'วันนี้ครบ ' + yearsThis + ' ปี และเป็นวันเกิด' + self + 'ด้วย 🎂';
     let target = dayStart, yrs = yearsThis;
     if (n >= dayEnd){ target = new Date(dayStart); target.setFullYear(target.getFullYear() + 1); yrs++; }
+    const days = daysApart(n, target);
+    if (days > 1) return 'อีก ' + days + ' วัน ครบ ' + yrs + ' ปี';
     const s = Math.max(0, Math.floor((target - n) / 1000));
-    return 'อีก ' + Math.floor(s / 86400) + ' วัน ' + pad2(Math.floor(s % 86400 / 3600)) + ':' + pad2(Math.floor(s % 3600 / 60)) + ':' + pad2(s % 60) + ' ครบ ' + yrs + ' ปี';
+    return 'พรุ่งนี้ครบ ' + yrs + ' ปี อีก ' + pad2(Math.floor(s / 3600)) + ':' + pad2(Math.floor(s % 3600 / 60)) + ':' + pad2(s % 60);
   }
+  // on the day itself it is a full year from midnight, not "11 months 29 days" until the hour she wrote
+  const span = n => n >= dayStart && n < dayEnd ? { ...diff(dayStart, n), y: yearsThis } : diff(first, n);
 
   // live clock: a ring for the year we are in, rolling numbers, and a heart that beats every second
   const ticks = $('#ticks');
@@ -1081,22 +1104,20 @@ function start(D, returning){
     ln.setAttribute('class', 'tk'); ticks.append(ln);
   }
   const tks = [...ticks.children];
-  $('#beatsLabel').textContent = 'หัวใจ' + self + 'เต้นเพื่อ' + D.to + 'มาแล้ว';
   const addYears = (d, n) => { const x = new Date(d); x.setFullYear(x.getFullYear() + n); return x; };
   let clockLive = false, lastSec = -1;
   function tick(){
-    const n = new Date(), t = diff(first, n);
+    const n = thai(new Date()), t = span(n);
     $('#chip').textContent = chipText();
     if (!clockLive) return;
     const onDay = n >= dayStart && n < dayEnd;
-    const from = addYears(first, t.y), to = addYears(first, t.y + 1);
+    const from = midnight(addYears(first, t.y)), to = midnight(addYears(first, t.y + 1));
     const pct = onDay ? 100 : Math.max(.6, (n - from) / (to - from) * 100);
     $('#ringProg').style.strokeDashoffset = (100 - pct).toFixed(2);
     $('#ring').classList.toggle('full', onDay);
-    odo($('#cY'), onDay ? yearsThis : t.y);
+    odo($('#cY'), t.y);
     odo($('#cM'), t.m); odo($('#cD'), t.d); odo($('#ch'), t.hh); odo($('#cm'), t.mm); odo($('#cs'), t.ss);
-    // about 72 beats a minute since the first message
-    odo($('#beats'), Math.floor((n - first) / 1000 * 1.2).toLocaleString('en-US'));
+    odo($('#beats'), Math.floor((n - first) / 1000).toLocaleString('en-US'));
     $('#ringCap').textContent = chipText();
     const sec = n.getSeconds();
     if (sec !== lastSec){
@@ -1106,21 +1127,21 @@ function start(D, returning){
     }
   }
   tick(); setInterval(tick, 1000);
-  startClock = () => { if (clockLive) return; clockLive = true; setTimeout(tick, reduce ? 0 : 450); };
+  startClock = () => { if (clockLive) return; clockLive = true; setTimeout(tick, reduce ? 0 : 200); };
   $('#ring').addEventListener('click', e => {
     const r = $('#ring').getBoundingClientRect(); thump(); buzz(12);
     loveBurst(r.left + r.width / 2, r.top + r.height / 2, 'love', 8, true);
   });
 
   // numbers
-  const t = diff(first, now), stats = $('#stats');
+  const t = span(now), stats = $('#stats');
   const card = (cls, emoji, n, label, isWord) => {
     const c = el('div', 'stat ' + cls); const nn = el('div', 'n' + (isWord ? ' word' : ''), isWord ? n : '0');
     c.append(el('div', 'e', emoji), nn, el('div', 'l', label));
     if (!isWord) c.dataset.to = n;
     tilt(c); stats.append(c); return c;
   };
-  card('wide', '☀️', Math.floor((now - first) / 86400000), 'วันที่เราอยู่ด้วยกัน').addEventListener('click', e => tapBurst(e.clientX, e.clientY, 6));
+  card('wide', '☀️', daysApart(first, now), 'วันที่เราอยู่ด้วยกัน').addEventListener('click', e => tapBurst(e.clientX, e.clientY, 6));
   card('', '🌙', t.y * 12 + t.m, 'เดือน').addEventListener('click', e => tapBurst(e.clientX, e.clientY, 6));
   card('', '⏳', Math.floor((now - first) / 3600000), 'ชั่วโมง').addEventListener('click', e => tapBurst(e.clientX, e.clientY, 6));
   (D.cats || []).forEach(cat => {
@@ -1128,7 +1149,7 @@ function start(D, returning){
     c.addEventListener('click', e => { c.classList.remove('wiggle'); void c.offsetWidth; c.classList.add('wiggle'); tapBurst(e.clientX, e.clientY, 7, 'cat'); petCat(false); });
   });
   const dd = pad2(first.getDate()) + '.' + pad2(first.getMonth() + 1);
-  card('', '🎂', dd, 'วันเกิด' + self + ' คือวันที่เราเริ่มต้น', true).addEventListener('click', e => tapBurst(e.clientX, e.clientY, 6));
+  card('', '🎂', dd, 'วันเกิด' + self + ' วันที่เธอทักมา', true).addEventListener('click', e => tapBurst(e.clientX, e.clientY, 6));
   stats.lastElementChild.querySelector('.n').classList.remove('word');
 
   // timeline: built hidden, drawn one step at a time when she arrives
@@ -1161,7 +1182,7 @@ function start(D, returning){
     if (holding && Math.random() < .3){ const r = heart.getBoundingClientRect(); spawn(r.left + r.width / 2, r.top + r.height * (1 - level * .8), 1, 'sparkle'); }
     if (level >= 1){
       done = true; heart.classList.add('pop'); $('#heartHint').textContent = ''; padStop(true); bloom(); duck(false);
-      const d = $('#done'); d.textContent = 'รัก' + D.to + 'ที่สุดเลย'; d.classList.add('on');
+      const d = $('#done'); d.textContent = 'รักเธอที่สุดเลย'; d.classList.add('on');
       const r = heart.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       spawn(cx, cy, 90, 'confetti'); loveBurst(cx, cy, 'love', 18);
       setTimeout(() => loveBurst(cx, cy, 'miss', 12), 450); setTimeout(() => loveBurst(cx, cy, 'love', 14), 900);
@@ -1211,40 +1232,117 @@ function start(D, returning){
   setTimeout(() => spawn(W / 2, innerHeight * .35, returning ? 40 : 70, 'confetti'), 450);
 }
 
-/* ================= pages: one screen at a time ================= */
-let PAGES = [], pageIdx = 0, pageLock = 0, pageAt = 0;
+/* ================= pages: one screen at a time, moving with the finger ================= */
+const GLIDE = 'cubic-bezier(.32,.72,0,1)';
+let PAGES = [], pageIdx = 0, pageAt = 0, settle = null;
 const pageScroller = i => PAGES[i].querySelector('.page-in');
+const stageH = () => $('#pages').clientHeight || innerHeight;
+// where the two pages are when `left` of the way is still to go (1 = just starting, 0 = arrived)
+const outPose = (left, d, h) => ({ transform: 'translate3d(0,' + (-d * (1 - left) * h).toFixed(2) + 'px,0)', opacity: (.3 + .7 * left).toFixed(3) });
+const inPose = (left, d, h) => ({ transform: 'translate3d(0,' + (d * left * h).toFixed(2) + 'px,0)', opacity: (1 - .55 * left).toFixed(3) });
+const pose = (pg, f) => { pg.style.transform = f.transform; pg.style.opacity = f.opacity; };
+const unpose = pg => { pg.style.transform = ''; pg.style.opacity = ''; };
+// a critically damped spring that keeps the speed of the finger: quick, soft landing, no bounce
+function glide(from, speed){
+  const w = 13.5, B = Math.max(0, speed + w * from), out = [];
+  for (let t = 0; t < 1; t += 1 / 60){ const x = (from + B * t) * Math.exp(-w * t); out.push(x); if (t > .1 && x < .0008) break; }
+  out.push(0); return out;
+}
+function run(moves, xs, done){
+  const ms = (xs.length - 1) * 1000 / 60, an = moves.map(([pg, f]) => pg.animate(xs.map(f), { duration: ms, fill: 'both', easing: 'linear' }));
+  let over = false;
+  const me = settle = { t: performance.now(), finish(){ if (over) return; over = true; an.forEach(a => a.cancel()); if (settle === me) settle = null; done(); } };
+  moves.forEach(([pg]) => unpose(pg));
+  an[0].onfinish = me.finish; setTimeout(me.finish, ms + 200);
+}
+function setPage(i, left, speed, kept){
+  if (!PAGES.length || i < 0 || i >= PAGES.length || i === pageIdx) return;
+  if (settle) settle.finish();
+  const d = i > pageIdx ? 1 : -1, from = PAGES[pageIdx], to = PAGES[i], h = stageH();
+  if (!kept) pageScroller(i).scrollTop = 0;
+  from.classList.remove('active'); from.classList.add('near'); to.classList.add('active'); to.classList.remove('near');
+  pageIdx = i; pageAt = performance.now();
+  [...$('#dots').children].forEach((b, k) => b.classList.toggle('on', k === i));
+  buzz(6); updateNp(); syncNext(); onPage(i); keepPlace();
+  const done = () => { from.classList.remove('near'); unpose(from); unpose(to); };
+  if (reduce || !to.animate || left === 0){ done(); return; }
+  if (left == null) left = 1;
+  run([[to, x => inPose(x, d, h)], [from, x => outPose(x, d, h)]], glide(left, speed || 0), done);
+}
+// the letter asks to be read before she goes on; a second try within a few seconds passes
+let letterDone = false, letterNudgeAt = 0;
+const letterHolds = () => pageIdx === 5 && !letterDone && performance.now() - letterNudgeAt > 4000;
+function letterNudge(){
+  letterNudgeAt = performance.now(); buzz(20);
+  if (!letterOpened){ const env = $('#envelope'); env.classList.remove('nudge'); void env.offsetWidth; env.classList.add('nudge'); catSay('เปิดซองก่อนน้า 💌'); }
+  else catSay('อ่านให้จบก่อนน้า 🐾');
+}
+function go(d){
+  if (settle && performance.now() - settle.t < 320) return;
+  if (d > 0 && letterHolds()){ letterNudge(); return; }
+  setPage(pageIdx + d);
+}
+function syncNext(){ const b = $('#goNext'); b.classList.toggle('end', pageIdx === PAGES.length - 1); b.classList.toggle('wait', pageIdx === 5 && !letterDone); }
+// if the phone drops the page while she is in another app, she comes back to the same place
+const AT = 'anniv-at';
+function keepPlace(){ try { sessionStorage.setItem(AT, JSON.stringify({ i: pageIdx, read: letterDone, open: letterOpened })); } catch (e) {} }
 function setupPager(){
   PAGES = [...document.querySelectorAll('.page')];
   pageAt = performance.now();
-  const dots = $('#dots');
+  const dots = $('#dots'), box = $('#pages');
   PAGES.forEach((pg, i) => {
     const b = el('button', i === 0 ? 'on' : ''); b.type = 'button'; b.setAttribute('aria-label', 'หน้า ' + (i + 1));
     b.addEventListener('click', () => setPage(i)); dots.append(b);
   });
-  document.querySelectorAll('.page .next').forEach(b => b.addEventListener('click', () => go(1)));
-  const box = $('#pages');
-  let ts = null;
+  $('#goNext').addEventListener('click', () => go(1)); syncNext();
+  let g = null;
+  const drop = () => { if (g && g.to){ g.to.classList.remove('near'); unpose(g.to); g.to = null; } };
   box.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1 || e.target.closest('.cat,.sheet,textarea,input')){ ts = null; return; }
-    const sc = pageScroller(pageIdx);
-    ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), sc,
-      top: sc.scrollTop <= 40, bottom: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 60 };
+    if (g){ drop(); unpose(PAGES[pageIdx]); g = null; }
+    if (e.touches.length !== 1 || !cardOpen || e.target.closest('.cat,.sheet,textarea,input,.heart')) return;
+    if (settle){ if (performance.now() - settle.t < 240) return; settle.finish(); }
+    const t = e.touches[0]; g = { x: t.clientX, y: t.clientY, sc: pageScroller(pageIdx), on: false, to: null, d: 0, off: 0, trail: [] };
   }, { passive: true });
-  box.addEventListener('touchend', e => {
-    if (!ts) return;
-    const tt = e.changedTouches[0], dy = ts.y - tt.clientY, dx = ts.x - tt.clientX, dt = performance.now() - ts.t, sc = ts.sc;
-    const strong = Math.abs(dy) > Math.abs(dx) * 1.2 && (Math.abs(dy) > 70 || (Math.abs(dy) > 36 && dt < 300));
-    // only turn the page when the page itself has nothing more to scroll that way
-    if (strong && dy > 0 && ts.bottom) go(1);
-    else if (strong && dy < 0 && ts.top) go(-1);
-    ts = null;
-  }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!g || e.touches.length !== 1) return;
+    const t = e.touches[0], h = stageH();
+    if (!g.on){
+      const dx = Math.abs(t.clientX - g.x), dy = g.y - t.clientY;
+      if (dx < 3 && Math.abs(dy) < 3) return;
+      // sideways belongs to the photos and coupons; a page taller than the screen scrolls first
+      const atEdge = dy > 0 ? g.sc.scrollTop + g.sc.clientHeight >= g.sc.scrollHeight - 2 : g.sc.scrollTop <= 1;
+      if (dx > Math.abs(dy) || !atEdge){ g = null; return; }
+      g.on = true; g.y = t.clientY; g.holds = letterHolds();
+    }
+    if (e.cancelable) e.preventDefault();
+    const off = g.y - t.clientY, d = off < 0 ? -1 : 1, here = PAGES[pageIdx], next = PAGES[pageIdx + d], stuck = !next || (d > 0 && g.holds);
+    g.off = off; g.d = d; g.stuck = stuck; g.trail.push([performance.now(), t.clientY]); if (g.trail.length > 6) g.trail.shift();
+    if (stuck){ drop(); here.style.transform = 'translate3d(0,' + (-off * .42 / (1 + Math.abs(off) / h * 2)).toFixed(2) + 'px,0)'; here.style.opacity = ''; return; }
+    if (g.to !== next){ drop(); g.to = next; next.classList.add('near'); const sc = pageScroller(pageIdx + d); sc.scrollTop = d > 0 ? 0 : sc.scrollHeight; }
+    const left = 1 - Math.min(1, Math.abs(off) / h); pose(here, outPose(left, d, h)); pose(next, inPose(left, d, h));
+  }, { passive: false });
+  const end = e => {
+    if (!g) return; const s = g; g = null; if (!s.on) return;
+    const h = stageH(), here = PAGES[pageIdx], a = s.trail[0], b = s.trail[s.trail.length - 1];
+    const dt = a && b ? b[0] - a[0] : 0, fresh = b && performance.now() - b[0] < 80, speed = dt > 8 && fresh ? (a[1] - b[1]) / dt * 1000 / h * s.d : 0; // screens a second, toward the next page
+    if (s.stuck || !s.to){
+      const y = (new DOMMatrix(getComputedStyle(here).transform)).m42;
+      if (Math.abs(y) > .5 && here.animate) run([[here, x => ({ transform: 'translate3d(0,' + (y * x).toFixed(2) + 'px,0)' })]], glide(1, 0), () => {}); else unpose(here);
+      if (s.d > 0 && s.holds && s.off > 24) letterNudge();
+      return;
+    }
+    const p = Math.min(1, Math.abs(s.off) / h), going = e.type === 'touchend' && speed > -.35 && (p > .2 || (speed > .45 && p > .015));
+    if (going){ setPage(pageIdx + s.d, 1 - p, -speed, true); return; }
+    const to = s.to, d = s.d;
+    run([[here, x => outPose(1 - x, d, h)], [to, x => inPose(1 - x, d, h)]], glide(p, Math.max(0, speed)), () => { to.classList.remove('near'); unpose(to); unpose(here); });
+  };
+  box.addEventListener('touchend', end, { passive: true }); box.addEventListener('touchcancel', end, { passive: true });
   let acc = 0, accT = 0;
   box.addEventListener('wheel', e => {
     const sc = pageScroller(pageIdx);
     if ((e.deltaY > 0 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2) || (e.deltaY < 0 && sc.scrollTop > 1)){ acc = 0; return; }
     e.preventDefault();
+    if (performance.now() - pageAt < 900) return;
     if (performance.now() - accT > 250) acc = 0;
     accT = performance.now(); acc += e.deltaY;
     if (Math.abs(acc) > 60){ go(acc > 0 ? 1 : -1); acc = 0; }
@@ -1255,31 +1353,6 @@ function setupPager(){
     else if (['ArrowUp', 'PageUp'].includes(e.key)){ e.preventDefault(); go(-1); }
   });
 }
-// one page per swipe, and each page stays a moment so she can't fly past them
-let letterDone = false, letterNudgeAt = 0;
-function go(d){
-  const now = performance.now();
-  if (now < pageLock) return;
-  if (d > 0 && now - pageAt < 900) return;
-  if (d > 0 && pageIdx === 5 && !letterDone && now - letterNudgeAt > 4000){
-    letterNudgeAt = now; buzz(20);
-    if (!letterOpened){ const env = $('#envelope'); env.classList.remove('nudge'); void env.offsetWidth; env.classList.add('nudge'); catSay('แตะซองเปิดจดหมายก่อนนะ 💌'); }
-    else catSay('อ่านให้จบก่อนน้า 🐾');
-    return;
-  }
-  setPage(pageIdx + d);
-}
-function setPage(i){
-  if (!PAGES.length || i < 0 || i >= PAGES.length || i === pageIdx) return;
-  const dir = i > pageIdx ? 1 : -1, from = PAGES[pageIdx], to = PAGES[i];
-  to.classList.add('no-anim'); to.classList.toggle('above', dir < 0); void to.offsetWidth; to.classList.remove('no-anim');
-  from.classList.remove('active'); from.classList.toggle('above', dir > 0);
-  to.classList.remove('above'); to.classList.add('active');
-  pageScroller(i).scrollTop = 0;
-  pageIdx = i; pageAt = performance.now(); pageLock = pageAt + 750;
-  [...$('#dots').children].forEach((b, k) => b.classList.toggle('on', k === i));
-  buzz(6); updateNp(); onPage(i);
-}
 const PAGE_SEEN = {};
 let startClock = () => {};
 function onPage(i){
@@ -1288,13 +1361,13 @@ function onPage(i){
   if (i === 2) startClock();
   if (i >= 6) playPart(2);
   if (i === 5) loadSfx();
-  if (i === 3 && firstTime) document.querySelectorAll('.stat[data-to]').forEach((c, k) => setTimeout(() => countUp(c.querySelector('.n'), +c.dataset.to, 1400), 450 + k * 120));
+  if (i === 3 && firstTime) document.querySelectorAll('.stat[data-to]').forEach((c, k) => setTimeout(() => countUp(c.querySelector('.n'), +c.dataset.to, 1300), 180 + k * 90));
   if (i === 4){
     const items = [...document.querySelectorAll('#timeline .ti')], tl = $('#timeline');
     items.forEach((it, k) => setTimeout(() => {
       it.classList.add('on'); tl.style.setProperty('--p', ((k + 1) / items.length).toFixed(3));
       if (k === items.length - 1) { const r = it.getBoundingClientRect(); spawn(r.left + 12, r.top + 10, 10, 'sparkle'); }
-    }, firstTime ? 500 + k * 520 : 0));
+    }, firstTime ? 260 + k * 240 : 0));
   }
   const hints = { 1: 'แตะรูปพลิกดูสิ เมี้ยว', 3: 'แตะการ์ดดูสิ เมี้ยว', 5: 'ค่อยๆ อ่านนะ ' + catName + 'รออยู่ 🐾', 6: 'ปัดซ้ายขวา เลือกคูปองได้เลย', 7: 'กดหัวใจค้างไว้สิ 💗' };
   if (firstTime && hints[i]) setTimeout(() => { if (pageIdx === i) catSay(hints[i]); }, 1300);
@@ -1328,7 +1401,7 @@ function layPhotos(){
 function develop(){
   const c = POLAS[0]; if (!c || c.seen) return;
   c.seen = true; c.ready.then(ok => { if (ok) setTimeout(() => c.node.classList.add('dev'), 150); else c.seen = false; });
-  if (POLAS.length > 1 && POLAS.every(x => x.seen)) setTimeout(() => { if (pageIdx === 1) catSay('ดูครบแล้ว ' + catName + 'ชอบทุกใบเลย'); }, 2600);
+  if (POLAS.length > 1 && POLAS.every(x => x.seen)) setTimeout(() => { if (pageIdx === 1) catSay('ดูครบแล้ว ' + catName + 'ชอบใบที่มีตัวเอง'); }, 2600);
 }
 function showPhotos(first){
   if (!POLAS.length) return;
@@ -1338,13 +1411,13 @@ function showPhotos(first){
   [...POLAS].reverse().forEach((c, i) => setTimeout(() => {
     c.node.style.opacity = 1; c.node.style.transform = c.rest;
     sfx('slide', .35); buzz(5);
-  }, 480 + i * 230));
+  }, 260 + i * 200));
   setTimeout(() => {
     photosIn = true; sfx('shutter', .8);
     const f = el('div', 'photoflash'); document.body.append(f);
     if (f.animate) f.animate([{ opacity: .75 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' }).onfinish = () => f.remove(); else f.remove();
     setTimeout(() => f.remove(), 700); develop();
-  }, 480 + POLAS.length * 230 + 380);
+  }, 260 + POLAS.length * 200 + 420);
 }
 function setupPhotos(D){
   const box = $('#photos'), list = D.photos || [];
@@ -1405,6 +1478,15 @@ function tossPhoto(c, dir){
   }, 250);
 }
 
+let openLetterNow = () => {};
+// a slow, even scroll that lets go the moment she touches the page
+function glideScroll(sc, to){
+  to = Math.max(0, Math.min(to, sc.scrollHeight - sc.clientHeight)); const from = sc.scrollTop, t0 = performance.now(), ms = 900;
+  if (Math.abs(to - from) < 4) return; if (reduce){ sc.scrollTop = to; return; }
+  let off = false; const stop = () => { off = true; }; sc.addEventListener('touchstart', stop, { once: true, passive: true }); sc.addEventListener('wheel', stop, { once: true, passive: true });
+  (function f(t){ if (off) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; sc.scrollTop = from + (to - from) * e; if (k < 1) requestAnimationFrame(f); })(t0);
+}
+
 /* ----- the letter: break the seal, the flap opens, the paper slides out and unfolds,
    then the words write themselves one line at a time ----- */
 let letterTimer = null, letterOpened = false;
@@ -1414,79 +1496,96 @@ function setupLetter(D){
   const L = $('#letter'), lines = D.letter || [], env = $('#envelope'), cardEl = $('#letterCard'), hint = $('#readHint');
   $('#envTo').textContent = 'ถึง ' + D.to; $('#envPaper').textContent = D.to;
   const sc = () => pageScroller(5);
-  let shown = 0, cur = null, timers = [];
-  const later = (f, ms) => { const t = setTimeout(f, reduce ? 0 : ms); timers.push(t); return t; };
-  const cls = i => (i === 0 ? 'greet' : i === lines.length - 1 && lines.length > 2 ? 'sign' : '');
-  const follow = () => { const s = sc(); const p = L.lastElementChild; if (!p) return;
-    const r = p.getBoundingClientRect(), box = s.getBoundingClientRect();
-    if (r.bottom > box.bottom - 120) s.scrollTo({ top: s.scrollTop + (r.bottom - box.bottom) + 160, behavior: reduce ? 'auto' : 'smooth' }); };
-  const finish = () => {
-    letterDone = true; L.classList.remove('focus'); hint.classList.remove('on');
-    $('#reply').hidden = false; $('#letterNext').hidden = false;
-    const sg = L.querySelector('.sign');
-    if (sg && !reduce) setTimeout(() => { const r = sg.getBoundingClientRect(); spawn(r.right, r.top + r.height / 2, 14, 'sparkle'); }, 1500);
-    setTimeout(follow, reduce ? 0 : 1700);
-  };
-  // write one line: each word floats up in turn, quick enough to feel alive, slow enough to read
-  function write(i){
-    const text = lines[i], c = cls(i);
-    [...L.children].forEach(x => x.classList.add('past'));
-    const p = el('p', c);
-    if (c === 'sign'){
-      p.textContent = text;
-      p.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C 25 1, 45 10, 70 5 S 92 3, 98 5"/></svg>');
-      L.append(p); chimeSoft(); return 1700;
-    }
-    const ws = words(text), step = c === 'greet' ? 90 : 42;
-    let k = 0;
-    ws.forEach(w => {
+  let shown = 0;
+  const body = cardEl.closest('.page-body');
+  // the whole letter is laid out at once, invisible, so the paper has its real size from the first moment
+  lines.forEach((text, i) => {
+    const c = i === 0 ? 'greet' : i === lines.length - 1 && lines.length > 2 ? 'sign' : '', p = el('p', c);
+    if (c === 'sign'){ p.textContent = text; p.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C 25 1, 45 10, 70 5 S 92 3, 98 5"/></svg>'); }
+    else { let k = 0; words(text).forEach(w => {
       if (/^\s+$/.test(w)){ p.append(document.createTextNode(w)); return; }
-      const sp = el('span', 'w', w); sp.style.animationDelay = (k++ * step) + 'ms'; p.append(sp);
-    });
-    p.classList.add('writing'); L.append(p); cur = p;
-    const writeMs = k * step + 500;
-    later(() => p.classList.remove('writing'), writeMs);
-    // time to read it: about 32 ms a letter on top of the writing
-    return writeMs + text.length * 32 + 450;
+      const sp = el('span', 'w', w); sp.style.animationDelay = (k++ * (c === 'greet' ? 80 : 38)) + 'ms'; p.append(sp);
+    }); p.words = k; }
+    L.append(p);
+  });
+  const later = (f, ms) => setTimeout(f, reduce ? 0 : ms);
+  // bring the line she is reading into the calm middle of the screen, only when it would sit too low
+  const follow = i => {
+    const p = L.children[i], sc = pageScroller(5); if (!p) return;
+    const r = p.getBoundingClientRect(), b = sc.getBoundingClientRect();
+    if (r.bottom > b.bottom - 150) glideScroll(sc, sc.scrollTop + r.top - b.top - b.height * .34);
+  };
+  const finish = quiet => {
+    if (letterDone) return;
+    letterDone = true; L.classList.remove('focus'); hint.classList.remove('on'); syncNext(); keepPlace();
+    $('#reply').hidden = false;
+    const sg = L.querySelector('.sign');
+    if (sg && !reduce && !quiet) setTimeout(() => { if (pageIdx !== 5) return; const r = sg.getBoundingClientRect(); spawn(r.right, r.top + r.height / 2, 14, 'sparkle'); }, 1500);
+  };
+  // show one line: each word rises in turn, quick enough to feel alive, slow enough to read
+  function write(i){
+    const p = L.children[i]; for (let k = 0; k < i; k++) L.children[k].classList.add('past');
+    p.classList.add('go'); follow(i);
+    if (p.classList.contains('sign')){ chimeSoft(); return 1700; }
+    return p.words * 38 + 550 + lines[i].length * 32 + 350; // about 32 ms a letter to read it
   }
   function next(){
     clearTimeout(letterTimer);
     if (shown >= lines.length){ finish(); return; }
-    const wait = write(shown++); follow();
+    const wait = write(shown++);
     if (shown === 2) hint.classList.add('on');
-    if (shown >= lines.length){ letterTimer = later(finish, Math.min(wait, 1800)); return; }
-    letterTimer = later(next, wait);
+    letterTimer = shown >= lines.length ? later(finish, 1800) : later(next, wait);
   }
   // a tap shows the current line at once and moves on to the next one
   cardEl.addEventListener('click', e => {
     if (e.target.closest('.reply') || !letterOpened || shown >= lines.length) return;
-    if (cur){ cur.classList.remove('writing'); cur.querySelectorAll('.w').forEach(w => { w.style.animationDelay = '0ms'; w.style.animationDuration = '.25s'; }); }
+    const p = L.children[shown - 1]; if (p) p.classList.add('fast');
     next();
   });
 
   env.addEventListener('click', () => {
     if (letterOpened) return;
     letterOpened = true; unlockAudio();
-    const r = env.getBoundingClientRect(), cx = r.left + r.width / 2;
-    if (reduce){ env.parentNode.hidden = true; $('#envHint').hidden = true; cardEl.hidden = false; while (shown < lines.length) write(shown++); finish(); return; }
+    keepPlace();
+    if (reduce){ showAll(); return; }
+    const r = env.getBoundingClientRect(), cx = r.left + r.width / 2, flap = env.querySelector('.efl');
     $('#envHint').classList.add('off');
     loadSfx();
     env.classList.add('crack'); sfx('seal', .9, crackSound); buzz(18);
     later(() => { env.classList.add('split'); spawn(cx, r.top + r.height * .54, 14, 'sparkle'); }, 300);
-    later(() => { env.classList.add('open'); sfx('flap', .85, () => paperSound(.5, 900, 2600)); }, 650);
-    later(() => { env.classList.add('flipped'); }, 650 + 500);
-    later(() => playPart(1), 1200); // the letter has its own song
-    later(() => { env.classList.add('rise-out'); sfx('slide', .9, () => paperSound(.6, 700, 1800)); }, 1550);
-    later(() => { const y = env.getBoundingClientRect().top + 20; spawn(cx, y, 22, 'sparkle'); spawn(cx, y, 26, 'confetti'); sfx('shimmer', .6); }, 2150);
-    later(() => { env.classList.add('out'); }, 2700);
     later(() => {
-      env.parentNode.hidden = true; $('#envHint').hidden = true;
-      cardEl.hidden = false; cardEl.classList.add('unfold'); cardEl.insertAdjacentHTML('afterbegin', '<span class="crease"></span>');
-      L.classList.add('focus'); sfx('unfold', .9, () => paperSound(.7, 500, 1400));
-      sc().scrollTo({ top: Math.max(0, cardEl.offsetTop - 90), behavior: 'smooth' });
-    }, 3250);
-    later(next, 4250);
+      env.classList.add('open'); sfx('flap', .85, () => paperSound(.5, 900, 2600));
+      // the flap swings over its edge at one even speed, the way a hinge does
+      const N = 48, swing = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      flap.animate(Array.from({ length: N + 1 }, (_, i) => { const a = Math.PI * swing(i / N); return { transform: 'scaleY(' + Math.cos(a).toFixed(4) + ')' }; }), { duration: 1000, easing: 'linear', fill: 'forwards' });
+      setTimeout(() => env.classList.add('flipped'), 500);
+    }, 620);
+    later(() => playPart(1), 1200); // the letter has its own song
+    later(() => { env.classList.add('rise-out'); sfx('slide', .9, () => paperSound(.6, 700, 1800)); }, 1500);
+    later(() => { const y = env.getBoundingClientRect().top + 20; spawn(cx, y, 20, 'sparkle'); sfx('shimmer', .6); }, 2050);
+    later(() => { env.classList.add('out'); }, 2300);
+    later(() => { unfold(); sfx('unfold', .9, () => paperSound(.7, 500, 1400)); }, 2650);
+    later(next, 3450);
   });
+  // the small paper becomes the letter: it starts exactly where the paper is and opens to full size,
+  // while the heading glides to its new place
+  function unfold(){
+    const heads = [...body.children].slice(0, 3), was = heads.map(h => h.getBoundingClientRect().top), a = $('#envPaper').getBoundingClientRect(), t = { duration: 950, easing: GLIDE };
+    env.parentNode.hidden = true; $('#envHint').hidden = true; cardEl.hidden = false; body.classList.add('top'); L.classList.add('focus');
+    pageScroller(5).scrollTop = 0;
+    if (!cardEl.animate) return;
+    heads.forEach((h, i) => h.animate([{ transform: 'translate3d(0,' + (was[i] - h.getBoundingClientRect().top) + 'px,0)' }, { transform: 'none' }], t));
+    const c = cardEl.getBoundingClientRect(), side = (c.width - a.width) / 2;
+    cardEl.animate([
+      { transform: 'translate3d(0,' + (a.top - c.top) + 'px,0)', clipPath: 'inset(0px ' + side + 'px ' + Math.max(0, c.height - a.height) + 'px ' + side + 'px round 6px)' },
+      { transform: 'none', clipPath: 'inset(-50px -50px -70px -50px round 24px)' }], t);
+  }
+  // already read, or motion turned off: everything is simply there
+  function showAll(){
+    letterOpened = true; env.parentNode.hidden = true; $('#envHint').hidden = true; cardEl.hidden = false; body.classList.add('top');
+    L.classList.add('all'); shown = lines.length; finish(true);
+  }
+  openLetterNow = showAll;
 }
 
 /* ================= things that reach พี่ (Netlify Forms, emailed to him) ================= */
@@ -1687,7 +1786,7 @@ let now = null;            // the song sounding now: { k, src, gain, t0, off, du
 let amb = null;            // the card's own quiet piano, between songs
 let BUS = null, musicTimer = null, heldAt = 0, part = 0;
 const BUFS = {}, LOADING = {}, TRIED = {}, PLAYED = { 0: true };
-const INTRO = 6, CROSS = 4;  // seconds: the first song swells in, then things melt into each other
+const INTRO = 4, CROSS = 4;  // seconds: the first song swells in, then things melt into each other
 
 function setupSong(){
   if (!TRACKS.length) return;
@@ -1710,10 +1809,8 @@ function setupMusic(M){
   // sound may only wake up inside a touch: every touch wakes it, and starts the song if it is still waiting
   ['touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { unlockAudio(); maybeStart(); }, { capture: true, passive: true }));
   // when she leaves the card the music rests, and picks up where it was when she comes back
-  document.addEventListener('visibilitychange', () => {
-    if (!AC) return;
-    if (document.visibilityState === 'hidden') AC.suspend().catch(() => {}); else AC.resume().catch(() => {});
-  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') restMusic(); else wakeMusic(); });
+  addEventListener('pageshow', e => { if (e.persisted) wakeMusic(); });
 }
 // fetch one song and keep it ready; tries each address twice before giving up
 function loadSong(k){
@@ -1728,7 +1825,38 @@ function loadSong(k){
       .catch(() => new Promise(r => setTimeout(r, 500)).then(() => attempt(i + 1)));
   return LOADING[k] = attempt(0).then(ok => { delete LOADING[k]; TRIED[k] = true; maybeStart(); syncMusic(); return ok; });
 }
-const isPlaying = () => !!((now || amb) && AC && AC.state === 'running');
+// iPhones take the sound away from a page in the background, and sometimes give back one that says it is
+// running but is silent. So: put the song down when she leaves, take it up when she returns, and if the
+// clock of the sound does not move, build a new one at her next touch.
+let dead = false, soundAt = -1e4, pianoWas = false, lastBeat = [0, 0];
+function putDown(){
+  if (now){ heldAt = songPos(); wantPlay = !userPaused; const s = now; now = null; s.src.onended = null; try { s.gain.gain.cancelScheduledValues(0); s.gain.gain.value = 0; s.src.stop(); } catch (e) {} }
+  else if (amb){ pianoWas = true; wantPlay = !userPaused; const m = amb; amb = null; clearInterval(m.timer); try { m.g.disconnect(); } catch (e) {} }
+  clearInterval(musicTimer);
+}
+function restMusic(){ if (!AC) return; putDown(); AC.suspend().catch(() => {}); }
+function wakeMusic(){
+  if (!AC) return; const c = AC, t0 = c.currentTime;
+  c.resume().catch(() => {});
+  setTimeout(() => {
+    if (AC !== c || document.visibilityState === 'hidden') return;
+    if (c.state === 'running' && c.currentTime > t0 + .05) maybeStart(); else dead = true;
+    syncMusic();
+  }, 500);
+}
+function newAudio(){
+  putDown(); const old = AC; dead = false;
+  AC = OUT = BUS = ROOM = FELT = null; pad = null;
+  if (old){ old.onstatechange = null; old.close().catch(() => {}); }
+  audio(); setTimeout(() => { maybeStart(); syncMusic(); }, 60);
+}
+// while music should be sounding, its clock has to move
+setInterval(() => {
+  if (!AC || dead || document.visibilityState === 'hidden' || !(now || amb)) return;
+  const t = AC.currentTime, p = performance.now();
+  if (t !== lastBeat[0]) lastBeat = [t, p]; else if (p - lastBeat[1] > 1500){ dead = true; putDown(); syncMusic(); }
+}, 500);
+const isPlaying = () => !!((now || amb) && AC && !dead && AC.state === 'running');
 const songPos = () => now ? Math.min(now.dur, now.off + Math.max(0, AC.currentTime - now.t0)) : heldAt;
 function musicBus(a){
   if (!BUS){ BUS = a.createGain(); BUS.gain.value = .85; BUS.connect(a.destination); }
@@ -1740,7 +1868,7 @@ function curve(from, to, shape){
   for (let i = 0; i < n; i++) c[i] = from + (to - from) * shape(i / (n - 1));
   return c;
 }
-const SWELL = x => x * x * (3 - 2 * x) * (.35 + .65 * x);   // very soft at first, then opens up
+const SWELL = x => Math.pow(x, 1.35);  // soft, but there from the first second
 const EASE_IN = x => Math.sin(x * Math.PI / 2), EASE_OUT = x => 1 - Math.cos(x * Math.PI / 2);
 function startSong(k, off, fade, intro){
   const a = audio(), buf = BUFS[k]; if (!a || !buf) return false;
@@ -1756,7 +1884,7 @@ function startSong(k, off, fade, intro){
   const src = a.createBufferSource(); src.buffer = buf; src.connect(lp); src.start(t, off);
   const me = now = { k, src, gain, t0: t, off, dur: buf.duration, lvl };
   src.onended = () => { if (now === me) songOver(); }; // only if the change below was missed
-  heldAt = 0; started = true;
+  heldAt = 0; started = true; soundAt = performance.now();
   clearInterval(musicTimer); musicTimer = setInterval(watchSong, 200);
   return true;
 }
@@ -1775,9 +1903,10 @@ function stopSong(fade){
 }
 // starts as soon as everything is there: card open, sound allowed, song loaded (or given up on)
 function maybeStart(){
-  if (!wantPlay || userPaused || now || !cardOpen || !AC || AC.state !== 'running') return;
+  if (!wantPlay || userPaused || now || dead || !cardOpen || !AC || AC.state !== 'running' || document.visibilityState === 'hidden') return;
   const first = !started;
-  if (BUFS[trackIdx]){ stopAmb(2); startSong(trackIdx, heldAt, first ? INTRO : 1.2, first); }
+  if (pianoWas && !amb){ pianoWas = false; startAmb(trackIdx, 1.5); soundAt = performance.now(); }
+  else if (BUFS[trackIdx]){ stopAmb(2); startSong(trackIdx, heldAt, first ? INTRO : 1.2, first); }
   else if (TRIED[trackIdx] && !LOADING[trackIdx]){ if (!amb) startAmb(trackIdx, 3); started = true; }
   else return;
   wantPlay = false; syncMusic(); announceMusic();
@@ -1793,6 +1922,7 @@ function songOver(){
   stopSong(CROSS); startAmb(k, CROSS); syncMusic();
 }
 function playTrack(k, fade){
+  pianoWas = false;
   stopSong(fade); stopAmb(fade);
   const same = TRACKS[k].title === TRACKS[trackIdx].title;
   trackIdx = k; heldAt = 0; userPaused = false; wantPlay = true; showTrack(k, !same);
@@ -1881,6 +2011,8 @@ function announceMusic(){
 }
 function playSong(){ userPaused = false; wantPlay = true; unlockAudio(); loadSong(trackIdx); maybeStart(); syncMusic(); }
 function togglePlay(){
+  if (isPlaying() && performance.now() - soundAt < 700) return; // this same touch has just started it: don't stop it again
+  if (now && !isPlaying()){ wakeMusic(); return; } // asked to play while the sound is still waking up
   if (now){ userPaused = true; wantPlay = false; heldAt = songPos(); stopSong(.5); clearInterval(musicTimer); syncMusic(); }
   else if (amb && BUFS[trackIdx]) playTrack(TRACKS.findIndex(t => t.part === TRACKS[trackIdx].part), 2); // hear it once more, only if she asks
   else if (amb){ userPaused = true; stopAmb(.8); syncMusic(); }
@@ -2103,6 +2235,7 @@ function audio(){
 // iPhone only lets sound start inside a tap: call this from the tap itself
 let OUT = null;
 function unlockAudio(){
+  if (dead || (AC && AC.state === 'closed')) newAudio();
   const a = audio(); if (!a) return null;
   try { const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); } catch (e) {}
   return a;
