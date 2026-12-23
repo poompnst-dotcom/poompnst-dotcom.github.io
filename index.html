@@ -17,7 +17,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>มีจดหมายถึงคุณ 💌</title>
+<title>มีจดหมายถึงเธอ 💌</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="มีจดหมายถึงเธอ 💌">
+<meta property="og:description" content="แตะเพื่อเปิดซอง">
+<meta property="og:url" content="https://poompnst-dotcom.github.io/">
+<meta property="og:image" content="https://poompnst-dotcom.github.io/cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -128,6 +135,9 @@ html,body{height:100%;overscroll-behavior:none}
 .kicker{font-family:var(--num);font-style:italic;font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--rose);text-align:center;margin-bottom:2px;font-variant-numeric:lining-nums}
 body:not(.opened) .rise{opacity:0}
 .opened .hero .rise{animation:rise2 .9s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+/* while she types, everything that floats steps aside for the keyboard */
+.typing .dock,.typing .gonext,.typing .cat,.typing .dots,.typing .np{opacity:0!important;visibility:hidden;pointer-events:none}
 @keyframes rise2{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .dots{position:fixed;right:max(4px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:44;display:flex;flex-direction:column;opacity:0;transition:opacity .6s}
 .opened .dots{opacity:1}
@@ -210,8 +220,6 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 
 .letterbox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 22px 26px;box-shadow:0 30px 60px -44px var(--shadow);cursor:pointer}
 .letterbox::before{content:"";position:absolute;inset:8px;border:1px dashed var(--blush);border-radius:17px;pointer-events:none}
-.letterbox .crease{position:absolute;inset:0;border-radius:24px;pointer-events:none;background:linear-gradient(transparent 32.6%,rgba(110,26,51,.09) 33.3%,transparent 34%,transparent 65.9%,rgba(110,26,51,.09) 66.6%,transparent 67.3%);animation:creasefade 2.6s ease-out forwards}
-@keyframes creasefade{0%,30%{opacity:1}100%{opacity:.25}}
 .letter p{font-family:var(--serif);font-size:18px;line-height:1.85;font-weight:400;margin-bottom:14px;transition:opacity .6s}
 .letter.focus p.past{opacity:.48}
 .page-body.top{margin-top:0}
@@ -276,7 +284,6 @@ h2{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:clamp(
 @keyframes envnudge{20%{transform:rotate(-6deg) scale(1.04)}40%{transform:rotate(6deg) scale(1.04)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
 .envhint{text-align:center;color:var(--muted);font-size:16px}
 .envhint.off{animation:none!important;opacity:0;transition:opacity .4s}
-.openbtn{width:auto;margin:0 auto;padding:15px 30px}
 
 .final{text-align:center}
 .heart{width:112px;height:112px;margin:12px auto 10px;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
@@ -395,14 +402,14 @@ body.music .eq i{animation-play-state:running}
 .photoflash{position:fixed;inset:0;z-index:60;background:#fff;pointer-events:none}
 .np .t.swap{animation:npswap .6s var(--ease)}
 @keyframes npswap{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-.progress{height:4px;background:var(--line)}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--rose-soft));transition:width .25s linear}
 .np{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;z-index:45;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:var(--surface-soft);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 28px -16px var(--shadow);font-size:15px;font-weight:600;color:var(--accent);max-width:calc(100% - 132px);transform:translate(-50%,-160%);transition:transform .5s var(--spring)}
 .np.on{transform:translate(-50%,0)}
 .np.on.away{transform:translate(-50%,-160%)}
 .np .ic{width:30px;height:30px;border-radius:50%;background:var(--btn);display:grid;place-items:center;flex:none}
 .np .ic svg{width:12px;height:12px;fill:#fff}
-.np .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .t{white-space:nowrap;overflow:hidden;min-width:0}
+.np .t i{display:inline-block;font-style:normal}
+.np .t.long{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9px,#000 calc(100% - 9px),transparent);mask-image:linear-gradient(90deg,transparent,#000 9px,#000 calc(100% - 9px),transparent)}
 .np .eq{color:var(--rose);flex:none}
 
 /* ---------- reply ---------- */
@@ -455,12 +462,10 @@ body.music .eq i{animation-play-state:running}
 .np-on .toast.on{transform:translate(-50%,54px)}
 
 /* reveal while scrolling */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.reveal.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal,.letter p,.done,body:not(.opened) .hero > *{opacity:1;transform:none}
+  .letter p,.done,body:not(.opened) .hero > *{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -473,7 +478,7 @@ body.music .eq i{animation-play-state:running}
   <form class="lockcard" id="lockform" autocomplete="off">
     <div class="env" aria-hidden="true"><div class="body"></div><div class="flap"></div><div class="seal">💌</div></div>
     <div class="eyebrow">For you only</div>
-    <h1>มีจดหมายถึงคุณ</h1>
+    <h1>มีจดหมายถึงเธอ</h1>
     <p class="lead" id="hint"></p>
     <div class="field"><label for="a1" id="q1"></label><input id="a1" required enterkeyhint="next">
       <div class="hintbox" id="h1" aria-live="polite"></div><button type="button" class="hintbtn" data-q="1">💡 ขอคำใบ้</button></div>
@@ -547,7 +552,7 @@ body.music .eq i{animation-play-state:running}
     <section class="page" aria-label="เส้นทางของเรา">
       <div class="page-in"><div class="page-body">
         <div class="kicker rise" style="--i:0">05 / 08</div>
-        <h2 class="rise" style="--i:1">เส้นทางของเรา</h2>
+        <h2 class="rise" style="--i:1">8 ปีที่ผ่านมา</h2>
         <p class="sub rise" style="--i:2">ตั้งแต่ปี 2018 ถึงตอนนี้</p>
         <div class="timeline" id="timeline"></div>
       </div></div>
@@ -652,8 +657,8 @@ body.music .eq i{animation-play-state:running}
 <script>
 if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https:' + location.href.slice(5));
 
-const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"part":0,"key":58},{"title":"Milky Way","artist":"fellow fellow, PUN","src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/20/83/db2083cb-71f1-9b2c-a8ca-19af5e8adb8b/mzaf_17932640727545290104.plus.aac.p.m4a"],"part":0,"gain":0.82,"key":58},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":0.8,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"part":1,"key":57},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","part":2,"gain":0.93,"key":62,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/dc/9e/30dc9ee7-2d09-9c87-b60a-3ed7c9c9ce37/mzaf_2761931988912772344.plus.aac.p.m4a"]},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","part":2,"gain":1.15,"key":62,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/e2/a8/5ce2a867-e2ab-e1b9-333b-cab23a8badc8/mzaf_6186777503505749131.plus.aac.p.m4a"]}]}};
-const SEALED = {"salt":"YS7cJ8vXCSUDqomD6aNaKQ==","iter":310000,"iv":"Ss3qCqzuVOwR6lbE","data":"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","wraps":[{"iv":"zqLwpR2CcGd1FVm7","data":"X0xQjmXV0QWCAuzKfreXKDc023IopVGdzlT1qi1E5irbHKo/XrTkpjw5dr9awNC5"},{"iv":"yutK68ZU7K7imxKY","data":"ibr2EXHjNxEM1rRGezAt/iCb1nNC28lX/2VQR4SzdiGoAIeSbyOaIz/pJJiT56G5"},{"iv":"lH/Odpo/K/fCeBt/","data":"dFIEoiUENg8VMVK8hi4+N6ES5v3mHPrg5N5WJXfGT8K7K/PeBy7x9iKu5DQVq7sR"}]};
+const LOCK = {"hint":"ตอบให้ถูกทั้งสองข้อ การ์ดถึงจะเปิด","q1":"ดิวทักมาครั้งแรกวันที่เท่าไหร่ เดือนอะไร","q1Placeholder":"เช่น 01/01","q1Hints":["วันพิเศษของภูมิ 🎂","ตรงกับวันคริสต์มาสเลย 🎄"],"q2":"ลูกสาวของเราชื่ออะไร","q2Placeholder":"ชื่อเล่น","q2Hints":["ชื่อเหมือนของกินเลย 🍣","ปลาชนิดหนึ่ง ใส่แซนด์วิชอร่อย 🥪"],"music":{"tracks":[{"title":"รักให้เธอได้รู้","artist":"PUN","gain":0.82,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/f9/49/64f94958-f5dd-5608-99e4-d8e4851af6f8/mzaf_12671386164656099699.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/3e/77/593e7759-e27f-c24b-c0e9-166df937ddc4/mzaf_6006281701389011037.plus.aac.p.m4a"],"key":58,"bar":2.105,"in":0.42,"out":27.77},{"title":"Milky Way","artist":"fellow fellow, PUN","src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/20/83/db2083cb-71f1-9b2c-a8ca-19af5e8adb8b/mzaf_17932640727545290104.plus.aac.p.m4a"],"gain":0.82,"key":58,"bar":3.117,"in":2.05,"out":26.99},{"title":"ชีวิตคืออะไร?","artist":"THE TOYS","gain":0.79,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/be/35/f3be35dd-a917-5886-e6d9-4e22768f978f/mzaf_401882652890971866.plus.aac.p.m4a"],"key":57,"bar":3.96,"in":1.48,"out":25.24,"cue":true},{"title":"เหตุผลของการมีชีวิตอยู่ คือการได้พบกับเธอ","artist":"No One Else","src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/14/44/a9/1444a981-f921-a5f2-f0cd-2932928854ce/mzaf_4759180490517806219.plus.aac.p.m4a","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/67/81/d16781ee-3965-4ff6-3746-346a8b25b740/mzaf_14326561089882648928.plus.aac.p.m4a"],"gain":0.98,"key":63,"bar":3.038,"in":1.52,"out":25.82},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","gain":0.93,"key":55,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/dc/9e/30dc9ee7-2d09-9c87-b60a-3ed7c9c9ce37/mzaf_2761931988912772344.plus.aac.p.m4a"],"bar":3.872,"in":0,"out":27.1},{"title":"วันที่นาฬิกาของเราหมุนไปพร้อมกัน","artist":"No One Else","gain":1.15,"key":55,"src":["https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/e2/a8/5ce2a867-e2ab-e1b9-333b-cab23a8badc8/mzaf_6186777503505749131.plus.aac.p.m4a"],"bar":4,"in":0.04,"out":26.04}]}};
+const SEALED = {"salt":"FA1xx5ZqzeF7VmtK4Qqg6Q==","iter":310000,"iv":"tW6OyUyHkehSqSK/","data":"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","wraps":[{"iv":"zv6Lh2IITrzevcrO","data":"o+O2DRTFDx0Udj2ftVi4737vTkf2Wiyv9tiwcRt5W77ux1LEHmTTWy7YgaLwrtQE"},{"iv":"Z95hEBvGz5xmqgVx","data":"99tw/eQIQ53Nd7ZT0Jbf80n87WM8TBiAj0h2euNa7R2v+DNzlLcftUOfOBe9NnHT"},{"iv":"ZcgAJnrnU6PqUOZc","data":"bv+c09h1fxfTuSC715mxTE0m9rXWQoBvn3sCupH43gvVkery4lsElNjatTwuKeam"}]};
 
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -927,7 +932,7 @@ function showCard(D, returning){
   document.body.classList.add('opened');
   if (returning) try { // same visit: back to the page she was on
     const at = JSON.parse(sessionStorage.getItem(AT) || 'null');
-    if (at && at.read){ openLetterNow(); if (at.i === 5) playPart(1); }
+    if (at && at.read){ openLetterNow(); letterCued = true; const c = TRACKS.findIndex(t => t.cue); if (at.i === 5 && c >= 0) playTrack(c, .6); }
     if (at && at.i > 0 && at.i < PAGES.length) setPage(at.i, 0);
   } catch (e) {}
   document.documentElement.classList.remove('locked');
@@ -996,6 +1001,7 @@ async function boot(){
     try { sessionStorage.removeItem('anniv-at'); } catch (e) {}
     history.replaceState(null, '', location.pathname);
   }
+  if (location.search) history.replaceState(null, '', location.pathname); // LINE adds words to the address to open Safari
   setupMusic(LOCK.music);
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch (e) {}
@@ -1064,7 +1070,7 @@ function start(D, returning){
   $('#nTo').textContent = D.to; $('#nFrom').textContent = D.from;
   $('#since').textContent = 'ตั้งแต่ ' + fmt;
   document.title = D.to + ' & ' + D.from + ' 💗';
-  $('#foot').textContent = 'ด้วยรัก จาก' + (D.fromCall || D.from);
+  $('#foot').textContent = 'จาก' + (D.fromCall || D.from);
   $('#letterTitle').textContent = 'จดหมายจาก' + self;
   $('#letterSub').textContent = 'เขียนไว้ให้เธอคนเดียว';
 
@@ -1359,7 +1365,7 @@ function onPage(i){
   const firstTime = !PAGE_SEEN[i]; PAGE_SEEN[i] = true;
   if (i === 1) showPhotos(firstTime);
   if (i === 2) startClock();
-  if (i >= 6) playPart(2);
+  if (i >= 6) cueAfter();
   if (i === 5) loadSfx();
   if (i === 3 && firstTime) document.querySelectorAll('.stat[data-to]').forEach((c, k) => setTimeout(() => countUp(c.querySelector('.n'), +c.dataset.to, 1300), 180 + k * 90));
   if (i === 4){
@@ -1495,7 +1501,6 @@ function words(text){ return SEG ? [...SEG.segment(text)].map(x => x.segment) : 
 function setupLetter(D){
   const L = $('#letter'), lines = D.letter || [], env = $('#envelope'), cardEl = $('#letterCard'), hint = $('#readHint');
   $('#envTo').textContent = 'ถึง ' + D.to; $('#envPaper').textContent = D.to;
-  const sc = () => pageScroller(5);
   let shown = 0;
   const body = cardEl.closest('.page-body');
   // the whole letter is laid out at once, invisible, so the paper has its real size from the first moment
@@ -1552,6 +1557,7 @@ function setupLetter(D){
     $('#envHint').classList.add('off');
     loadSfx();
     env.classList.add('crack'); sfx('seal', .9, crackSound); buzz(18);
+    cueLetter(1.55); // the letter has its own song, and it opens as the paper rises
     later(() => { env.classList.add('split'); spawn(cx, r.top + r.height * .54, 14, 'sparkle'); }, 300);
     later(() => {
       env.classList.add('open'); sfx('flap', .85, () => paperSound(.5, 900, 2600));
@@ -1560,7 +1566,6 @@ function setupLetter(D){
       flap.animate(Array.from({ length: N + 1 }, (_, i) => { const a = Math.PI * swing(i / N); return { transform: 'scaleY(' + Math.cos(a).toFixed(4) + ')' }; }), { duration: 1000, easing: 'linear', fill: 'forwards' });
       setTimeout(() => env.classList.add('flipped'), 500);
     }, 620);
-    later(() => playPart(1), 1200); // the letter has its own song
     later(() => { env.classList.add('rise-out'); sfx('slide', .9, () => paperSound(.6, 700, 1800)); }, 1500);
     later(() => { const y = env.getBoundingClientRect().top + 20; spawn(cx, y, 20, 'sparkle'); sfx('shimmer', .6); }, 2050);
     later(() => { env.classList.add('out'); }, 2300);
@@ -1709,10 +1714,12 @@ function setupReply(D){
     const ok = await sendToPoom('ตอบจดหมาย', text);
     btn.disabled = false; $('#replyText').value = '';
     const note = $('#replySent'); note.hidden = false;
-    note.textContent = ok ? 'ส่งถึง' + SELF + 'แล้ว ' + SELF + 'ได้อ่านแน่นอน 💗' : 'เน็ตยังไม่มา เดี๋ยวส่งให้เองตอนเน็ตกลับมานะ';
+    note.textContent = ok ? 'ส่งถึง' + SELF + 'แล้ว 💗' : 'เน็ตยังไม่มา เดี๋ยวส่งให้เองตอนเน็ตกลับมานะ';
     note.style.animation = 'none'; void note.offsetWidth; note.style.animation = '';
     const r = note.getBoundingClientRect(); loveBurst(r.left + r.width / 2, r.top, 'love', 10);
   };
+  const box = $('#replyText');
+  box.addEventListener('focus', () => document.body.classList.add('typing')); box.addEventListener('blur', () => document.body.classList.remove('typing'));
   const quick = $('#quick'); quick.textContent = '';
   (D.quickReplies || []).forEach(q => { const b = el('button', '', q); b.type = 'button'; b.addEventListener('click', () => send(q)); quick.append(b); });
   $('#replySend').addEventListener('click', () => send($('#replyText').value));
@@ -1784,9 +1791,10 @@ const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4
 let TRACKS = [], trackIdx = 0, wantPlay = false, userPaused = false, started = false, announced = false;
 let now = null;            // the song sounding now: { k, src, gain, t0, off, dur }
 let amb = null;            // the card's own quiet piano, between songs
-let BUS = null, musicTimer = null, heldAt = 0, part = 0;
-const BUFS = {}, LOADING = {}, TRIED = {}, PLAYED = { 0: true };
-const INTRO = 4, CROSS = 4;  // seconds: the first song swells in, then things melt into each other
+let BUS = null, WASH = null, musicTimer = null, heldAt = 0;
+const BUFS = {}, LOADING = {}, TRIED = {};
+const tails = new Set();   // still sounding after their turn: a song washing out, the piano leading to the next
+const INTRO = 4;  // seconds: the first song swells in
 
 function setupSong(){
   if (!TRACKS.length) return;
@@ -1830,6 +1838,7 @@ function loadSong(k){
 // clock of the sound does not move, build a new one at her next touch.
 let dead = false, soundAt = -1e4, pianoWas = false, lastBeat = [0, 0];
 function putDown(){
+  endTails(0);
   if (now){ heldAt = songPos(); wantPlay = !userPaused; const s = now; now = null; s.src.onended = null; try { s.gain.gain.cancelScheduledValues(0); s.gain.gain.value = 0; s.src.stop(); } catch (e) {} }
   else if (amb){ pianoWas = true; wantPlay = !userPaused; const m = amb; amb = null; clearInterval(m.timer); try { m.g.disconnect(); } catch (e) {} }
   clearInterval(musicTimer);
@@ -1846,7 +1855,7 @@ function wakeMusic(){
 }
 function newAudio(){
   putDown(); const old = AC; dead = false;
-  AC = OUT = BUS = ROOM = FELT = null; pad = null;
+  AC = OUT = BUS = WASH = ROOM = FELT = null; pad = null;
   if (old){ old.onstatechange = null; old.close().catch(() => {}); }
   audio(); setTimeout(() => { maybeStart(); syncMusic(); }, 60);
 }
@@ -1859,8 +1868,24 @@ setInterval(() => {
 const isPlaying = () => !!((now || amb) && AC && !dead && AC.state === 'running');
 const songPos = () => now ? Math.min(now.dur, now.off + Math.max(0, AC.currentTime - now.t0)) : heldAt;
 function musicBus(a){
-  if (!BUS){ BUS = a.createGain(); BUS.gain.value = .85; BUS.connect(a.destination); }
+  if (!BUS){ // everything musical meets here, under a limiter, so two songs at once never crackle
+    const lim = a.createDynamicsCompressor(); lim.threshold.value = -2.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .16;
+    BUS = a.createGain(); BUS.gain.value = .85; BUS.connect(lim).connect(a.destination);
+  }
   return BUS;
+}
+// a soft room, made on the spot: the piano plays in it, and songs leave through it
+function room(a){
+  if (!ROOM){
+    const n = Math.floor(a.sampleRate * 2.8), b = a.createBuffer(2, n, a.sampleRate);
+    for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++){ const x = i / n; y += ((Math.random() * 2 - 1) - y) * (.5 - .42 * x); d[i] = y * Math.pow(1 - x, 3.2); } }
+    ROOM = b;
+  }
+  return ROOM;
+}
+function washBus(a){
+  if (!WASH){ const g = a.createGain(); WASH = a.createConvolver(); WASH.buffer = room(a); g.gain.value = .8; WASH.connect(g).connect(musicBus(a)); }
+  return WASH;
 }
 // a curve the ear hears as one steady rise (or fall), never a jump
 function curve(from, to, shape){
@@ -1870,36 +1895,79 @@ function curve(from, to, shape){
 }
 const SWELL = x => Math.pow(x, 1.35);  // soft, but there from the first second
 const EASE_IN = x => Math.sin(x * Math.PI / 2), EASE_OUT = x => 1 - Math.cos(x * Math.PI / 2);
-function startSong(k, off, fade, intro){
+// `when`: the moment it begins, so songs can meet on a bar line. `thin`: it comes in without its bass, which the other song still has
+function startSong(k, off, fade, intro, when, thin){
   const a = audio(), buf = BUFS[k]; if (!a || !buf) return false;
-  const gain = a.createGain(), lp = a.createBiquadFilter();
-  const t = a.currentTime + .04, lvl = TRACKS[k].gain || 1;
-  off = off || 0; lp.type = 'lowpass'; lp.Q.value = .2;
+  const src = a.createBufferSource(), gain = a.createGain(), lp = a.createBiquadFilter(), hp = a.createBiquadFilter(), send = a.createGain();
+  const t = Math.max(when || 0, a.currentTime + .04), lvl = TRACKS[k].gain || 1; off = off || 0;
+  lp.type = 'lowpass'; lp.Q.value = .2; hp.type = 'highpass'; hp.Q.value = .3; send.gain.value = 0;
   gain.gain.setValueAtTime(0, a.currentTime);
   gain.gain.setValueCurveAtTime(curve(0, lvl, intro ? SWELL : EASE_IN), t, fade);
   // the very first time it also opens from warm and far away to clear and close
-  lp.frequency.setValueAtTime(intro ? 420 : 20000, t);
+  lp.frequency.setValueAtTime(intro ? 700 : 20000, t);
   if (intro) lp.frequency.exponentialRampToValueAtTime(20000, t + fade * .92);
-  lp.connect(gain).connect(musicBus(a));
-  const src = a.createBufferSource(); src.buffer = buf; src.connect(lp); src.start(t, off);
-  const me = now = { k, src, gain, t0: t, off, dur: buf.duration, lvl };
-  src.onended = () => { if (now === me) songOver(); }; // only if the change below was missed
+  hp.frequency.setValueAtTime(thin ? 260 : 10, t);
+  if (thin) hp.frequency.exponentialRampToValueAtTime(10, t + fade + .6);
+  src.buffer = buf; src.connect(lp).connect(hp).connect(gain).connect(musicBus(a)); gain.connect(send).connect(washBus(a));
+  src.start(t, off);
+  const me = now = { k, src, gain, lp, send, t0: t, off, dur: buf.duration, lvl };
+  src.onended = () => { if (now === me) songOver(a.currentTime); }; // only if the change below was missed
   heldAt = 0; started = true; soundAt = performance.now();
-  clearInterval(musicTimer); musicTimer = setInterval(watchSong, 200);
+  clearInterval(musicTimer); musicTimer = setInterval(watchSong, 150);
   return true;
 }
 function stopSong(fade){
+  endTails(fade);
   if (!now) return;
-  const s = now, a = AC, t = a.currentTime; now = null;
-  s.src.onended = null;
-  const at = Math.max(t, s.t0);
-  let level = s.gain.gain.value;
+  const s = now, a = AC, t = a.currentTime, g = s.gain.gain, v = g.value; now = null; s.src.onended = null;
+  try { g.cancelScheduledValues(0); g.setValueAtTime(v, t); g.setValueCurveAtTime(curve(v, 0, EASE_OUT), t + .005, fade); s.src.stop(Math.max(t, s.t0) + fade + .1); }
+  catch (e) { try { s.src.stop(); } catch (err) {} }
+}
+// a song leaves the way it does in films: it darkens, sinks into the room and rings on after it has gone
+function washOut(s, at, secs){
+  const a = AC, t = Math.max(at, a.currentTime + .01), soon = t - a.currentTime < .1, g = s.gain.gain, v = soon ? g.value : s.lvl;
+  if (now === s) now = null; s.src.onended = null;
   try {
-    s.gain.gain.cancelScheduledValues(0);
-    s.gain.gain.setValueAtTime(level, t);
-    s.gain.gain.setValueCurveAtTime(curve(level, 0, EASE_OUT), t + .005, fade);
-    s.src.stop(at + fade + .1);
+    if (soon) g.cancelScheduledValues(0);
+    g.setValueAtTime(v, t); g.setValueCurveAtTime(curve(v, 0, EASE_OUT), t + .005, secs);
+    s.lp.frequency.cancelScheduledValues(t); s.lp.frequency.setValueAtTime(15000, t); s.lp.frequency.exponentialRampToValueAtTime(480, t + secs);
+    s.send.gain.setValueAtTime(0, t); s.send.gain.linearRampToValueAtTime(.55, t + secs * .55); s.send.gain.linearRampToValueAtTime(0, t + secs + .05);
+    s.src.stop(t + secs + .1);
   } catch (e) { try { s.src.stop(); } catch (err) {} }
+  const me = { stop(fade){ try { const n = AC.currentTime, x = g.value; g.cancelScheduledValues(0); g.setValueAtTime(x, n); g.linearRampToValueAtTime(0, n + Math.max(.02, Math.min(fade, .4))); s.src.stop(n + .5); } catch (e) {} } };
+  tails.add(me); setTimeout(() => tails.delete(me), (t - a.currentTime + secs + .4) * 1000);
+}
+function endTails(fade){ tails.forEach(x => x.stop(fade)); tails.clear(); }
+
+/* ---- how one song hands over to the next ----
+   Same key: the new one slides in under the last bar and takes over on the bar line.
+   Another key: the piano plays two chords that belong to both, and the new song lands on the third. */
+const sameKey = (a, b) => (a.key - b.key) % 12 === 0;
+const PIVOT = { '57>63': [[-2, 2, 5, 9], [-5, 0, 2, 5]], '63>55': [[-7, -4, 0, 3], [-5, 0, 2, 5]], any: [[-7, 0, 3, 7], [-5, 0, 2, 5]] };
+function bridge(from, to, t0){
+  const a = AC, pn = piano(a), pair = PIVOT[from.key + '>' + to.key] || PIVOT.any, len = to.bar > 3.5 ? to.bar / 2 : to.bar, r = to.key > 60 ? to.key - 12 : to.key;
+  pn.g.gain.setValueAtTime(1.6, a.currentTime);
+  pair.forEach((c, i) => {
+    const t = t0 + i * len; pn.bed(c.slice(1).map(x => r + 12 + x), t, len); pn.note(r + c[0], t, .06);
+    c.slice(1).forEach((x, n) => pn.note(r + 12 + x, t + len * (n + 1) * .2, .036 + n * .003));
+    pn.note(r + 24 + (i ? 2 : c[2]), t + len * .8, .04);
+  });
+  const me = { stop(fade){ try { const n = AC.currentTime, x = pn.g.gain.value; pn.g.gain.cancelScheduledValues(0); pn.g.gain.setValueAtTime(x, n); pn.g.gain.linearRampToValueAtTime(0, n + Math.max(.02, Math.min(fade, .4))); } catch (e) {} setTimeout(() => pn.g.disconnect(), 600); } };
+  tails.add(me); setTimeout(() => { tails.delete(me); pn.g.disconnect(); }, (t0 - a.currentTime + len * 2 + 7) * 1000);
+  return t0 + len * 2;
+}
+function segue(k, at){
+  const s = now, from = TRACKS[s.k], to = TRACKS[k], t = Math.max(at, AC.currentTime + .08), same = sameKey(from, to);
+  washOut(s, same ? t - Math.min(1.3, to.in) : t, same ? 2.6 : 2.3);
+  const land = same ? t : bridge(from, to, t + .85); // the first bar line of the new song falls here
+  trackIdx = k; heldAt = 0; showTrack(k, TRACKS[k].title !== from.title);
+  startSong(k, 0, Math.max(.45, to.in * .95), false, land - to.in, same);
+  syncMusic();
+}
+// the next bar line of the song that is playing, at least `lead` seconds away
+function nextBar(s, lead){
+  const t = TRACKS[s.k], pos = AC.currentTime + lead - s.t0 + s.off;
+  return s.t0 - s.off + t.in + Math.ceil(Math.max(0, pos - t.in) / t.bar) * t.bar;
 }
 // starts as soon as everything is there: card open, sound allowed, song loaded (or given up on)
 function maybeStart(){
@@ -1911,32 +1979,49 @@ function maybeStart(){
   else return;
   wantPlay = false; syncMusic(); announceMusic();
 }
+// what follows: the songs run on by themselves, except the one that waits for the letter
+function nextOf(k){ for (let i = k + 1; i < TRACKS.length && !TRACKS[i].cue; i++) if (BUFS[i]) return i; return -1; }
 function watchSong(){
-  if (now && now.dur - songPos() <= CROSS && AC.state === 'running') songOver();
+  if (!now || AC.state !== 'running') return;
+  const t = TRACKS[now.k], k = nextOf(now.k), out = Math.min(t.out || 1e9, now.dur - 2.4), lead = .6 + (k >= 0 && sameKey(t, TRACKS[k]) ? TRACKS[k].in : 0);
+  if (songPos() >= out - lead) songOver(now.t0 + out - now.off);
 }
-// a song is never played round and round: next comes another version of it, or the quiet piano
-function songOver(){
-  const k = now.k, next = TRACKS.findIndex((t, i) => i > k && t.part === TRACKS[k].part && BUFS[i]);
-  heardIt(TRACKS[k].part);
-  if (next > 0){ playTrack(next, CROSS); return; }
-  stopSong(CROSS); startAmb(k, CROSS); syncMusic();
+// a song is never played round and round: the next one comes, or the quiet piano in the same key
+function songOver(at){
+  const k = now.k, next = nextOf(k);
+  heardIt(k);
+  if (next >= 0){ segue(next, at); return; }
+  washOut(now, at, 2.4); startAmb(k, 2.6, at); syncMusic();
 }
 function playTrack(k, fade){
-  pianoWas = false;
-  stopSong(fade); stopAmb(fade);
-  const same = TRACKS[k].title === TRACKS[trackIdx].title;
-  trackIdx = k; heldAt = 0; userPaused = false; wantPlay = true; showTrack(k, !same);
-  if (started && cardOpen && BUFS[k] && AC && AC.state === 'running' && startSong(k, 0, fade, false)) wantPlay = false;
+  pianoWas = false; stopSong(fade); stopAmb(fade);
+  trackIdx = k; heldAt = 0; userPaused = false; wantPlay = true; showTrack(k, true);
+  if (started && cardOpen && !dead && BUFS[k] && AC && AC.state === 'running' && startSong(k, 0, fade, false)) wantPlay = false;
   else { loadSong(k); maybeStart(); }
   syncMusic();
 }
-// each part of the card has its song: the start, the letter, and after the letter. Each comes on by itself once
-function playPart(p){
-  if (p === part || PLAYED[p]) return;
-  const k = TRACKS.findIndex(t => t.part === p); if (k < 0) return;
-  part = p; PLAYED[p] = true;
-  if (userPaused){ stopSong(.2); stopAmb(.2); trackIdx = k; heldAt = 0; showTrack(k); syncMusic(); return; } // she turned it off: stay quiet
-  playTrack(k, 3.2);
+const canCue = k => started && cardOpen && !dead && BUFS[k] && AC && AC.state === 'running' && document.visibilityState !== 'hidden';
+function cueTo(k){ // the scene has changed but there is no sound right now: be ready with the right song
+  if (userPaused || !canCue(k)){ const quiet = userPaused; stopSong(.3); stopAmb(.3); trackIdx = k; heldAt = 0; pianoWas = false; showTrack(k, true); if (!quiet){ wantPlay = true; loadSong(k); maybeStart(); } syncMusic(); return true; }
+  return false;
+}
+// she breaks the seal: the music holds its breath, and the letter's song opens with the paper, `rise` seconds later
+let letterCued = false;
+function cueLetter(rise){
+  const k = TRACKS.findIndex(t => t.cue); if (k < 0 || letterCued) return; letterCued = true;
+  if (cueTo(k)) return;
+  if (now) washOut(now, 0, 1.05); stopAmb(1.1);
+  const t = TRACKS[k], when = AC.currentTime + rise - t.in; trackIdx = k; heldAt = 0; showTrack(k, true);
+  startSong(k, Math.max(0, AC.currentTime + .05 - when), Math.max(1, rise - .15), false, when); syncMusic();
+}
+// after the letter: her answer. If the letter's song is still going, leave it on its next bar line
+let afterCued = false;
+function cueAfter(){
+  const c = TRACKS.findIndex(t => t.cue), k = TRACKS.findIndex((t, i) => i > c && (BUFS[i] || !TRIED[i])); if (k < 0 || afterCued) return; afterCued = true;
+  if (trackIdx > c) return; // it has already moved on by itself: let it play
+  if (cueTo(k)) return;
+  if (now){ segue(k, nextBar(now, .35)); return; }
+  stopAmb(1.8); trackIdx = k; showTrack(k, true); startSong(k, 0, 1.6, false, AC.currentTime + .9); syncMusic();
 }
 function showTrack(k, animate){
   const t = TRACKS[k], np = $('#npTitle'); np.dataset.t = t.title + ' · ' + t.artist;
@@ -1949,17 +2034,10 @@ let ROOM = null, FELT = null;
 const CHORDS = { I: [0, 4, 7, 14], vi: [-3, 4, 7, 12], IV: [-7, 0, 4, 9], V: [-5, 2, 7, 11], iii: [-8, -1, 4, 7], ii: [-10, 0, 5, 9] };
 const GOES = { I: ['vi', 'IV', 'iii', 'IV'], vi: ['IV', 'ii', 'IV'], IV: ['I', 'V', 'I', 'ii'], V: ['vi', 'I'], iii: ['vi', 'IV'], ii: ['V', 'IV'] };
 const PENTA = [12, 14, 16, 19, 21, 24, 26, 28];
-function startAmb(k, fade){
-  const a = audio(); if (!a || amb) return;
-  if (!ROOM){ // a soft room, made on the spot
-    const n = Math.floor(a.sampleRate * 2.8), b = a.createBuffer(2, n, a.sampleRate);
-    for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++){ const x = i / n; y += ((Math.random() * 2 - 1) - y) * (.5 - .42 * x); d[i] = y * Math.pow(1 - x, 3.2); } }
-    ROOM = b; FELT = a.createPeriodicWave(new Float32Array([0, 0, 0, 0, 0, 0, 0]), new Float32Array([0, 1, .3, .12, .05, .02, .01]));
-  }
-  const g = a.createGain(), wet = a.createGain(), rev = a.createConvolver(), t = a.currentTime;
-  rev.buffer = ROOM; wet.gain.value = .55; g.connect(musicBus(a)); rev.connect(wet).connect(g);
-  g.gain.setValueAtTime(0, t); g.gain.setValueCurveAtTime(curve(0, .9, EASE_IN), t + .02, fade);
-  const me = amb = { g, rev, root: TRACKS[k].key || 60, chord: 'I', at: t + Math.min(1.2, fade / 3), step: 3 };
+function piano(a){
+  if (!FELT) FELT = a.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, .3, .12, .05, .02, .01]));
+  const g = a.createGain(), wet = a.createGain(), rev = a.createConvolver();
+  rev.buffer = room(a); wet.gain.value = .55; g.connect(musicBus(a)); rev.connect(wet).connect(g);
   const note = (m, when, v) => {
     const o = a.createOscillator(), o2 = a.createOscillator(), e = a.createGain(), f = a.createBiquadFilter(), hz = 440 * Math.pow(2, (m - 69) / 12), len = Math.max(3, 7.5 - (m - 45) * .09);
     o.setPeriodicWave(FELT); o2.setPeriodicWave(FELT); o.frequency.value = hz; o2.frequency.value = hz * 1.0012;
@@ -1973,14 +2051,21 @@ function startAmb(k, fade){
     e.gain.setValueAtTime(0, when); e.gain.linearRampToValueAtTime(.03, when + dur * .45); e.gain.setValueAtTime(.03, when + dur * .8); e.gain.linearRampToValueAtTime(0, when + dur * 1.5);
     o.connect(e); e.connect(g); e.connect(rev); o.start(when); o.stop(when + dur * 1.5 + .05);
   });
+  return { g, note, bed };
+}
+function startAmb(k, fade, when){
+  const a = audio(); if (!a || amb) return;
+  const { g, note, bed } = piano(a), t = Math.max(when || 0, a.currentTime + .02);
+  g.gain.setValueAtTime(0, a.currentTime); g.gain.setValueCurveAtTime(curve(0, 1.25, EASE_IN), t, fade);
+  const key = TRACKS[k].key || 60, me = amb = { g, root: key > 60 ? key - 12 : key, chord: 'I', at: t + Math.min(1.2, fade / 3), step: 3 };
   const pick = x => x[Math.floor(Math.random() * x.length)], soft = v => v * (.8 + Math.random() * .4);
   const bar = () => {
     const c = CHORDS[me.chord], r = me.root, t0 = me.at, beat = 1.05;
-    note(r + c[0] - 12 < 38 ? r + c[0] : r + c[0] - 12, t0, soft(.05));
-    bed([c[0], c[1], c[2]].map(x => r + x), t0, beat * 4);
-    [1, 2, 3].forEach((n, i) => { if (i === 0 || Math.random() < .85) note(r + c[n], t0 + beat * (i * .5 + (Math.random() < .3 ? .5 : 0)) + Math.random() * .03, soft(.034)); });
+    note(r + c[0] < 38 ? r + c[0] + 12 : r + c[0], t0, soft(.05));
+    bed([c[0], c[1], c[2]].map(x => r + 12 + x), t0, beat * 4);
+    [1, 2, 3].forEach((n, i) => { if (i === 0 || Math.random() < .85) note(r + 12 + c[n], t0 + beat * (i * .5 + (Math.random() < .3 ? .5 : 0)) + Math.random() * .03, soft(.034)); });
     for (let b = 1; b < 4; b += Math.random() < .5 ? 1 : 1.5) if (Math.random() < .55){
-      me.step = Math.max(0, Math.min(PENTA.length - 1, me.step + pick([-2, -1, -1, 1, 1, 2]))); note(r + PENTA[me.step], t0 + beat * b + Math.random() * .04, soft(.04));
+      me.step = Math.max(0, Math.min(PENTA.length - 1, me.step + pick([-2, -1, -1, 1, 1, 2]))); note(r + 12 + PENTA[me.step], t0 + beat * b + Math.random() * .04, soft(.04));
     }
     me.chord = pick(GOES[me.chord]); me.at += beat * 4;
   };
@@ -1993,15 +2078,15 @@ function stopAmb(fade){
   try { m.g.gain.cancelScheduledValues(0); m.g.gain.setValueAtTime(v, t); m.g.gain.setValueCurveAtTime(curve(v, 0, EASE_OUT), t + .005, fade); } catch (e) { m.g.gain.value = 0; }
   setTimeout(() => m.g.disconnect(), fade * 1000 + 400);
 }
-// she heard the song of every part: let พี่ know, once a day
+// she listened all the way past the letter: let พี่ know, once a day
 const HEARD = 'anniv-heard', heardNow = {};
-function heardIt(p){
+function heardIt(k){
   if (!cardOpen) return;
-  heardNow[p] = true;
-  if (!TRACKS.every((t, i) => heardNow[t.part] || !BUFS[i])) return;
+  heardNow[k] = true;
+  const c = TRACKS.findIndex(t => t.cue); if (k <= c) return; // she has come through the letter and heard what follows it
   const day = new Date().toDateString();
   try { if (localStorage.getItem(HEARD) === day) return; localStorage.setItem(HEARD, day); } catch (e) { if (heardNow.told) return; heardNow.told = true; }
-  sendToPoom('ฟังเพลงจบ', [...new Set(TRACKS.filter(t => heardNow[t.part]).map(t => t.title))].join(', '));
+  sendToPoom('ฟังเพลงจบ', [...new Set(TRACKS.filter((t, i) => heardNow[i]).map(t => t.title))].join(', '));
 }
 // once the song is playing, tell her to turn the sound up
 function announceMusic(){
@@ -2014,7 +2099,7 @@ function togglePlay(){
   if (isPlaying() && performance.now() - soundAt < 700) return; // this same touch has just started it: don't stop it again
   if (now && !isPlaying()){ wakeMusic(); return; } // asked to play while the sound is still waking up
   if (now){ userPaused = true; wantPlay = false; heldAt = songPos(); stopSong(.5); clearInterval(musicTimer); syncMusic(); }
-  else if (amb && BUFS[trackIdx]) playTrack(TRACKS.findIndex(t => t.part === TRACKS[trackIdx].part), 2); // hear it once more, only if she asks
+  else if (amb && BUFS[trackIdx]) playTrack([0, 0, 2, 3, 4, 4][trackIdx] ?? trackIdx, 1.6); // hear it once more, only if she asks
   else if (amb){ userPaused = true; stopAmb(.8); syncMusic(); }
   else playSong();
 }
@@ -2026,8 +2111,21 @@ function syncMusic(){
   document.body.classList.toggle('music', on);
   ['#npIcon', '#heroIcon'].forEach(q => { $(q).innerHTML = song || (on && !BUFS[trackIdx]) ? ICON_PAUSE : ICON_PLAY; });
   $('#heroLabel').textContent = song ? 'กำลังเล่นเพลงของเรา' : on ? 'ฟังเพลงนี้อีกครั้ง' : started ? 'เล่นเพลงต่อ' : 'เปิดเพลงของเรา';
-  np.textContent = on && !song ? (BUFS[trackIdx] ? 'ฟังเพลงนี้อีกครั้ง' : 'เปียโนเบาๆ') : np.dataset.t;
+  pillText(on && !song ? (BUFS[trackIdx] ? 'ฟังเพลงนี้อีกครั้ง' : 'เปียโนเบาๆ') : np.dataset.t);
   updateNp();
+}
+// a title too long for the pill glides to its end and back, so she can read all of it
+let pillRun = null;
+function pillText(text){
+  const np = $('#npTitle'); let i = np.firstElementChild;
+  if (i && i.textContent === text) return;
+  if (pillRun){ pillRun.cancel(); pillRun = null; }
+  np.textContent = ''; i = el('i', '', text); np.append(i); np.classList.remove('long');
+  requestAnimationFrame(() => {
+    const over = i.offsetWidth - np.clientWidth; if (over < 4 || !i.isConnected || reduce || !i.animate) return;
+    np.classList.add('long'); const go = over * 34, hold = 1800, all = go * 2 + hold * 2, x = 'translate3d(' + (-over - 6) + 'px,0,0)', o = 'translate3d(0,0,0)';
+    pillRun = i.animate([{ transform: o, offset: 0 }, { transform: o, offset: hold / all, easing: 'ease-in-out' }, { transform: x, offset: (hold + go) / all }, { transform: x, offset: (hold * 2 + go) / all, easing: 'ease-in-out' }, { transform: o, offset: 1 }], { duration: all, iterations: Infinity });
+  });
 }
 
 /* ================= the cat: a grey tabby that lives above the dock ================= */
